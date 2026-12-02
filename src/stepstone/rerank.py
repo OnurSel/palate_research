@@ -126,12 +126,13 @@ class MMR:
                 sim = np.zeros((len(c), len(c)))
             same = (lab[:, None] == lab[None, :]) & (lab[:, None] >= 0)
             sim = np.where(same, 1.0, sim)
-            chosen, used = [], {}
+            chosen = []
+            used = np.zeros(split.label_id.max() + 2)        # last slot = unlabeled, never capped
+            lab_i = np.where(lab >= 0, lab, len(used) - 1)
             maxsim = np.zeros(len(c))
             avail = np.ones(len(c), dtype=bool)
             while len(chosen) < k:
-                ok = avail & np.array([lab[j] < 0 or used.get(lab[j], 0) < self.m
-                                       for j in range(len(c))])
+                ok = avail & ((lab < 0) | (used[lab_i] < self.m))
                 if not ok.any():
                     ok = avail                          # cap relaxed
                     self.relaxed += 1
@@ -140,8 +141,7 @@ class MMR:
                 j = int(np.argmax(score))
                 chosen.append(j)
                 avail[j] = False
-                if lab[j] >= 0:
-                    used[lab[j]] = used.get(lab[j], 0) + 1
+                used[lab_i[j]] += 1
                 maxsim = np.maximum(maxsim, sim[:, j])
             out[b] = c[chosen]
         return out
