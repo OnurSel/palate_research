@@ -1,0 +1,41 @@
+"""Train one scorer configuration on the training split and evaluate it on validation.
+
+Usage: python scripts/train_scorer.py NAME --kind {bpr,lightgcn} [--dim 64 --lr 1e-3 ...]
+Writes outputs/runs/val/NAME.{json,npz} and outputs/logs/NAME.json (training curve).
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from stepstone.evaluate import load_split, evaluate  # noqa: E402
+from stepstone.models import Trainer  # noqa: E402
+
+ap = argparse.ArgumentParser()
+ap.add_argument("name")
+ap.add_argument("--kind", choices=["bpr", "lightgcn"], required=True)
+ap.add_argument("--dim", type=int, default=64)
+ap.add_argument("--layers", type=int, default=2)
+ap.add_argument("--lr", type=float, default=1e-3)
+ap.add_argument("--l2", type=float, default=1e-4)
+ap.add_argument("--epochs", type=int, default=300)
+ap.add_argument("--eval-every", type=int, default=5)
+ap.add_argument("--patience", type=int, default=10)
+ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--max-minutes", type=float, default=None)
+a = ap.parse_args()
+
+split = load_split("val")
+logs = ROOT / "outputs" / "logs"
+logs.mkdir(parents=True, exist_ok=True)
+tr = Trainer(kind=a.kind, dim=a.dim, layers=a.layers, lr=a.lr, l2=a.l2, epochs=a.epochs,
+             eval_every=a.eval_every, patience=a.patience, seed=a.seed,
+             max_minutes=a.max_minutes, log=lambda m: print(m, flush=True))
+tr.fit(split, split.targets)
+res = evaluate(tr, split, a.name)
+(logs / f"{a.name}.json").write_text(json.dumps(
+    {"config": tr.cfg, "best_epoch": tr.best_epoch, "best_val_ndcg10": tr.best_val_ndcg10,
+     "curve": tr.history_log}, indent=2))
+print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in res.items()}))
