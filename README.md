@@ -13,6 +13,8 @@ Food.com Recipes and Interactions (Majumder et al., 2019), from Kaggle:
 | Step | Script | Output |
 |---|---|---|
 | B1 data pipeline (positives, 5-core, time split, cuisine labels, cold-item split) | `python scripts/prepare_foodcom.py RAW_DIR` | `data/processed/*.parquet`, `outputs/data_summary.json` |
+| B2 evaluation (full ranking, accuracy + exploration metrics, bootstrap CI, Wilcoxon, Holm) | `src/stepstone/metrics.py`, `stats.py`, `evaluate.py` | per-user metrics in `outputs/runs/<phase>/` |
+| B5 most-popular + Palate's in-app heuristic (port of `recommender.dart`) | `python scripts/run_baselines.py` | `outputs/runs/val/B5_*.json` |
 
 Tests: `python -m pytest -q tests`
 
