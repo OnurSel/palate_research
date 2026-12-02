@@ -65,8 +65,13 @@ def _capped(cand, score, lab, k, m):
 
 
 class SteppingStone:
-    def __init__(self, scorer, lam=0.3, beta=0.0, pool=100, m=2, item_vec=None):
+    def __init__(self, scorer, lam=0.3, beta=0.0, pool=100, m=2, item_vec=None,
+                 bridge_scale="affine"):
         self.scorer, self.lam, self.beta, self.pool, self.m = scorer, lam, beta, pool, m
+        # "affine": (1 + cos) / 2 as in the proposal; "minmax": cos min-max scaled to [0, 1]
+        # per user over the untried-cuisine candidates in the pool (exploratory variant,
+        # added 2026-12-02 after the affine bridge was found to be nearly constant)
+        self.bridge_scale = bridge_scale
         self.vec = item_vec            # (I, d) L2-normalized, needed when beta > 0
         self.relaxed = 0
         if beta > 0 and item_vec is None:
@@ -85,7 +90,13 @@ class SteppingStone:
             prof = np.asarray(H @ self.vec) / np.maximum(H.sum(1), 1)   # mean liked vector
             prof /= np.maximum(np.linalg.norm(prof, axis=1, keepdims=True), 1e-12)
             cos = np.einsum("bpd,bd->bp", self.vec[cand], prof)
-            bridge = np.where(untried, (1 + cos) / 2, 0.0)
+            if self.bridge_scale == "minmax":
+                c = np.where(untried, cos, np.nan)
+                lo, hi = np.nanmin(np.where(untried.any(1, keepdims=True), c, 0), 1, keepdims=True),                     np.nanmax(np.where(untried.any(1, keepdims=True), c, 0), 1, keepdims=True)
+                sc = (cos - lo) / np.where(hi > lo, hi - lo, 1.0)
+                bridge = np.where(untried, sc, 0.0)
+            else:
+                bridge = np.where(untried, (1 + cos) / 2, 0.0)
         return cand, r, N, untried, bridge
 
     def recommend(self, users, k, split):

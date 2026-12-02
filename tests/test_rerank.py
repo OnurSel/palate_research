@@ -63,3 +63,12 @@ def test_mmr_penalizes_same_cuisine():
     out = MMR(Stub(SCORES), w=0.5, pool=6, m=2).recommend(np.array([0]), 3, TinySplit)
     # pick 1 (best); then same-cuisine items get -0.5 -> item 4 (0.3125) beats 2 (-0.0625)
     assert out[0].tolist()[:2] == [1, 4]
+
+
+def test_bridge_minmax_spreads_values_over_untried():
+    vec = np.array([[1, 0], [1, 0], [1, 0], [1, 0], [0, 1], [1, 0], [0.6, 0.8]], float)
+    ss = SteppingStone(Stub(SCORES), lam=0.0, beta=1.0, pool=6, m=2, item_vec=vec,
+                       bridge_scale="minmax")
+    _, _, _, _, bridge = ss.terms(np.array([0]), TinySplit)
+    # untried: item 4 (cos 0) and item 6 (cos 0.6) -> scaled to 0 and 1; others 0
+    assert np.allclose(bridge[0], [0, 0, 0, 0.0, 0, 1.0])
