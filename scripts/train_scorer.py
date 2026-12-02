@@ -1,11 +1,14 @@
 """Train one scorer configuration on the training split and evaluate it on validation.
 
 Usage: python scripts/train_scorer.py NAME --kind {bpr,lightgcn} [--dim 64 --lr 1e-3 ...]
-Writes outputs/runs/val/NAME.{json,npz} and outputs/logs/NAME.json (training curve).
+Writes outputs/runs/val/NAME.{json,npz}, outputs/logs/NAME.json (training curve)
+and outputs/models/NAME.npz (final user/item embeddings).
 """
 import argparse
 import json
 import sys
+
+import numpy as np
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +38,9 @@ tr = Trainer(kind=a.kind, dim=a.dim, layers=a.layers, lr=a.lr, l2=a.l2, epochs=a
              max_minutes=a.max_minutes, log=lambda m: print(m, flush=True))
 tr.fit(split, split.targets)
 res = evaluate(tr, split, a.name)
+models = ROOT / "outputs" / "models"
+models.mkdir(parents=True, exist_ok=True)
+np.savez_compressed(models / f"{a.name}.npz", user=tr.U_emb, item=tr.I_emb)
 (logs / f"{a.name}.json").write_text(json.dumps(
     {"config": tr.cfg, "best_epoch": tr.best_epoch, "best_val_ndcg10": tr.best_val_ndcg10,
      "curve": tr.history_log}, indent=2))

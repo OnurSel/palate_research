@@ -1,0 +1,9 @@
+  device cuda, config {'kind': 'lightgcn', 'dim': 64, 'layers': 2, 'lr': 0.001, 'l2': 0.0001, 'batch': 2048, 'epochs': 300, 'eval_every': 5, 'patience': 10, 'seed': 0}
+  ep   5 loss 0.4339 valNDCG@10 0.0121 valRecall@10 0.0254 (0.6 min)
+  ep  10 loss 0.3606 valNDCG@10 0.0122 valRecall@10 0.0252 (1.3 min)
+  ep  15 loss 0.2941 valNDCG@10 0.0125 valRecall@10 0.0258 (1.9 min)
+  ep  20 loss 0.2378 valNDCG@10 0.0125 valRecall@10 0.0257 (2.7 min)
+  ep  25 loss 0.1926 valNDCG@10 0.0128 valRecall@10 0.0256 (4.4 min)
+  ep  30 loss 0.1554 valNDCG@10 0.0128 valRecall@10 0.0253 (5.6 min)
+  ep  35 loss 0.1271 valNDCG@10 0.0130 valRecall@10 0.0258 (7.2 min)
+  ep  40 loss 0.1048 valNDCG@10 0.0131 valRecall@10 0.0257 (8.8 min)
