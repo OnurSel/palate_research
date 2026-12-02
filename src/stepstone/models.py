@@ -80,14 +80,22 @@ class Trainer:
         m.A = m.A.to(self.device)
         return m.to(self.device)
 
+    @torch.no_grad()
     def _val_ndcg(self, split, val_targets):
-        U, I = self._embeddings()
-        topk = np.empty((split.n_users, 10), dtype=np.int64)
+        """Validation NDCG@10 / Recall@10 with the same full-ranking rule, on the GPU."""
+        self.model.eval()
+        U, I = self.model.final()
+        H = split.history
+        ranks = np.zeros(split.n_users, dtype=np.int64)
         for s in range(0, split.n_users, 2048):
             u = np.arange(s, min(s + 2048, split.n_users))
-            topk[u] = topk_from_scores(U[u] @ I.T, split.history[u], 10)
-        r = M.ranks_of_targets(topk, val_targets)
-        return float(M.ndcg_at_k(r, 10).mean()), float(M.recall_at_k(r, 10).mean())
+            sc = U[torch.from_numpy(u).to(self.device)] @ I.T
+            sub = H[u].tocoo()
+            sc[torch.from_numpy(sub.row).to(self.device),
+               torch.from_numpy(sub.col).to(self.device)] = -float("inf")
+            top = torch.topk(sc, 10, dim=1).indices.cpu().numpy()
+            ranks[u] = M.ranks_of_targets(top, val_targets[u])
+        return float(M.ndcg_at_k(ranks, 10).mean()), float(M.recall_at_k(ranks, 10).mean())
 
     @torch.no_grad()
     def _embeddings(self):
