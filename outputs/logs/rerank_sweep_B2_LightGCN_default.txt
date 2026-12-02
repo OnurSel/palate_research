@@ -1,0 +1,2 @@
+{'config': 'scorer', 'method': 'scorer', 'relaxed_lists': 0, 'Recall@10': 0.026, 'NDCG@10': 0.0131, 'NewCuisineHR@10': 0.0307, 'NewCuisineHR_noUS@10': 0.0254, 'Coverage@10': 2.5501, 'ILD@10': 0.5148, 'Novelty@10': 5.8437, 'Gini@10': 0.983}
+{'config': 'capped m=2', 'method': 'capped m=2', 'relaxed_lists': 0, 'Recall@10': 0.0251, 'NDCG@10': 0.0129, 'NewCuisineHR@10': 0.0287, 'NewCuisineHR_noUS@10': 0.0265, 'Coverage@10': 2.7535, 'ILD@10': 0.5212, 'Novelty@10': 5.8762, 'Gini@10': 0.9827}
