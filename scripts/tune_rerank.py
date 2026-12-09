@@ -58,6 +58,8 @@ def grid(method):
         return [dict(method="B4", w=w, pool=p) for w, p in itertools.product(B4_W, POOLS)]
     if method == "B6":
         return [dict(method="B6", lam=l, pool=p) for l, p in itertools.product(B6_L, POOLS)]
+    if method == "CAP":   # B2 + cap m = 2, no bonus (reference, not part of any budget)
+        return [dict(method="CAP", pool=p) for p in POOLS]
     return [dict(method="SS", lam=l, beta=b, form=f, pool=p) for l, b, f, p in ss_grid()]
 
 
@@ -142,6 +144,9 @@ if __name__ == "__main__":
         df = pd.DataFrame(rows)
         df.to_csv(out / f"rerank_{a.tag}{meth}_{a.scorer}.csv", index=False)
         best = select(df, a.ref_recall)
+        if meth == "CAP":
+            summary[meth] = df.to_dict("records")
+            continue
         summary[meth] = best.to_dict()
         if meth == "SS":   # the best of each bridge form, both reported (feedback item 7)
             for f in ("affine", "minmax", "none"):

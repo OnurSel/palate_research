@@ -8,3 +8,9 @@
   ep  35 loss 0.4858 valNDCG@10 0.0122 valRecall@10 0.0256 (3.5 min)
   ep  40 loss 0.4739 valNDCG@10 0.0122 valRecall@10 0.0256 (4.0 min)
   ep  45 loss 0.4644 valNDCG@10 0.0122 valRecall@10 0.0256 (4.5 min)
+  ep  50 loss 0.4569 valNDCG@10 0.0122 valRecall@10 0.0255 (5.0 min)
+  ep  55 loss 0.4514 valNDCG@10 0.0122 valRecall@10 0.0256 (5.5 min)
+  ep  60 loss 0.4448 valNDCG@10 0.0122 valRecall@10 0.0256 (6.0 min)
+  ep  65 loss 0.4408 valNDCG@10 0.0122 valRecall@10 0.0256 (6.5 min)
+  ep  70 loss 0.4367 valNDCG@10 0.0122 valRecall@10 0.0256 (7.0 min)
+{"method": "TUNE_lightgcn_c00", "phase": "val", "Recall@5": 0.0148, "NDCG@5": 0.0088, "NewCuisineHR@5": 0.0127, "Coverage@5": 1.3928, "Novelty@5": 4.6802, "Recall@10": 0.0256, "NDCG@10": 0.0123, "NewCuisineHR@10": 0.0319, "Coverage@10": 2.7855, "Novelty@10": 4.8787, "Recall@20": 0.0433, "NDCG@20": 0.0167, "NewCuisineHR@20": 0.0483, "Coverage@20": 3.9422, "Novelty@20": 5.144, "NewCuisineHR_noUS@5": 0.0049, "NewCuisineHR_noUS@10": 0.0222, "NewCuisineHR_noUS@20": 0.0379, "Gini@5": 0.9998, "GlobalCoverage@5": 21.0, "Gini@10": 0.9995, "GlobalCoverage@10": 23.0, "Gini@20": 0.9991, "GlobalCoverage@20": 23.0, "seconds": 8.3}
