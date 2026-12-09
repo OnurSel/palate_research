@@ -61,6 +61,23 @@ def load_split(phase: str = "val", allow_test: bool = False) -> Split:
                  h[["user_idx", "item_idx", "date", "rating"]])
 
 
+def same_day_users(phase: str) -> np.ndarray:
+    """(U,) bool: users whose held-out item has the same date as the item before it.
+
+    Dates are day-level, so for these users the order of the two items is not a true time
+    order (sensitivity check of feedback item 9). Validation: the validation item shares its
+    date with the latest training item (2,241 users). Test: the test item shares its date
+    with the validation item (1,665 users).
+    """
+    d = pd.read_parquet(PROCESSED / "interactions.parquet")
+    v = d[d["split"] == "val"].set_index("user_idx")["date"].sort_index()
+    if phase == "test":
+        t = d[d["split"] == "test"].set_index("user_idx")["date"].sort_index()
+        return (t == v).values
+    last = d[d["split"] == "train"].groupby("user_idx")["date"].max().sort_index()
+    return (v == last).values
+
+
 def topk_from_scores(scores: np.ndarray, exclude: sp.csr_matrix, k: int) -> np.ndarray:
     """Full ranking: exclude seen items, return the k best item indices per row."""
     scores = scores.astype(np.float64, copy=True)

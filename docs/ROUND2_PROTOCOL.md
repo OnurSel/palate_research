@@ -1,0 +1,89 @@
+# Round 2 protocol: final grids, dates and decision rules
+
+Written on 9 December 2026. Everything here was fixed **before** the tuned scorers were
+evaluated and before the equal-budget re-ranking search, and it answers items 5–9 of the Round 1
+feedback. The test split stays locked until all configurations below are frozen.
+
+## 1. Scorers (milestones M1, M2)
+
+| Scorer | Search space | Budget |
+|---|---|---|
+| B1 BPR-MF | dim {32, 64, 128} × lr {1e-4, 5e-4, 1e-3} × L2 {1e-6, 1e-5, 1e-4} | all 27 (the space has only 27 points) |
+| B2 LightGCN | the same × layers {1, 2, 3} | 30 drawn at random (seed 2026) |
+| Proposed: LightGCN + content | the same × layers × content dropout {0.3, 0.5, 0.7} | 30 drawn at random (seed 2026) |
+
+The same training rule applies to every configuration: BPR loss, batch 2048, up to 300 epochs,
+validation NDCG@10 every 5 epochs, early stopping after 10 evaluations without gain, and a
+25-minute time limit per configuration. The configuration with the best validation NDCG@10 is
+chosen. The drawn lists are saved in `outputs/tuning/<kind>_configs.json` before the first run.
+Script: `scripts/tune_scorer.py`.
+
+**Proposed scorer (minimal version, built 9 Dec).** Content x_i = [Sentence-BERT text vector
+(384) | one-hot cuisine (25) | multi-hot course tags (15)]. Food.com has no category column, so
+its course tags (main dish, dessert, …) play the role of the category. A 2-layer MLP (hidden 256)
+fuses x_i into a d-dim vector f(x_i). LightGCN's layer-0 item embedding is ID + f(x_i). The ID
+part is set to zero with probability p at each training step (content dropout, after DropoutNet).
+f(x_i), L2-normalized, is the item vector of the bridge term. A first 10-epoch run trained without
+problems (validation NDCG@10 0.0132 after 10 epochs).
+
+**Fallback decision date: 13 December 2026.** If the content scorer's tuning has not finished
+by then, or its training is unstable (loss does not fall, NaN), the proposed method uses the
+tuned plain LightGCN scorer, with raw Sentence-BERT vectors for the bridge (the variant that
+already works). The decision and its reason are written in the report.
+
+## 2. Re-ranking (milestone M3)
+
+Each re-ranker gets exactly **21 validation evaluations**, all at cap m = 2.
+
+| Method | Grid |
+|---|---|
+| B4 MMR | w ∈ {0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9} × pool {50, 100, 200} (full) |
+| B6 flat bonus | λ′ ∈ {0.02, 0.05, 0.08, 0.1, 0.15, 0.2, 0.3} × pool {50, 100, 200} (full) |
+| Stepping-stone | λ from B6's values × pool from B6's values × β ∈ {0.05, 0.1, 0.25, 0.5} × bridge form ∈ {(1 + cos)/2, min-max}; 21 drawn with seed 2026, stratified: 3 with β = 0, 9 affine, 9 min-max |
+
+**Why the grid changed from the proposal.** The proposal's grid (λ ∈ {0, …, 1.0},
+β ∈ {0, 0.25, 0.5, 1.0}) was written before the scale of the terms was known. On validation
+data, every configuration with λ or λ′ ≥ 0.3 fell below the Recall limit, so most random draws from
+the old grid would be wasted. The new grids use the same λ values for B6 and the stepping-stone
+re-ranker, so the two are compared on equal terms. β = 0.1 (the best exploratory point of Round 1)
+is now part of the declared grid, and both bridge forms share the same 21-configuration budget.
+The drawn configurations are listed in `scripts/tune_rerank.py` (function `ss_grid`).
+
+**Selection rule (unchanged, the same for all three).** Highest validation New-Cuisine HR@10
+among configurations with Recall@10 ≥ 0.95 × the best baseline's validation Recall@10. If none
+passes, the highest Recall@10. The bridge form is chosen by the same rule inside the 21. The best
+configuration of **each** form is reported as well (feedback item 7).
+
+**Re-checks.** The bridge spread (within-user standard deviation over untried-cuisine candidates)
+is measured again with the 64-d fused vectors (`scripts/bridge_spread.py`). LightGCN with the cap
+m = 2 and no bonus (“B2 + cap”) is reported for New-Cuisine HR@10 and coverage next to every
+re-ranker (feedback item 8). m ∈ {1, 2, 3} is a validation sensitivity check for the three chosen
+configurations.
+
+## 3. Seeds and sensitivity (feedback item 9)
+
+The chosen scorer configurations are trained with seeds 0–4. The re-rankers run on each seed's
+scorer, and per-user metrics are averaged over seeds before the user bootstrap. The same tables
+are repeated without the 1,665 users whose validation and test items have the same date.
+
+## 4. Dates
+
+| # | Dates | Milestone |
+|---|---|---|
+| M1 | 9–11 Dec | B1, B2 tuning (GPU, running) |
+| M2 | 10–13 Dec | Proposed scorer tuning; **13 Dec: fallback decision** |
+| M2′ | 13–15 Dec | 5 seeds of the three chosen scorers |
+| M3 | 14–17 Dec | Re-ranking search (21 each), m-sensitivity, bridge spread; **17 Dec: all configurations frozen** |
+| — | 15–19 Dec | E2 ablation on validation; same-day sensitivity; E5 part 2 (Palate lists checked by hand) |
+| — | 16–22 Dec | Round 2 report draft; **submitted by 22 Dec, 23:59** |
+| M4 | after the Round 2 review meeting (planned early January) | Test split opened once: E1, E2, E3 with CIs and Holm tests |
+| M5 | final deadline (to be announced) | Final report; optional in-app demo |
+
+The test split is opened after the review meeting, so that any comment on the protocol can still
+be applied before the one test run.
+
+**What is shortened first if tuning runs late.** The extended scope (B3, E4, E6) is already
+optional. Inside the core plan, the first to shrink are the E2 content-ablation variants
+(text-only and metadata-only scorers): they would be dropped before anything else. Next, the
+m-sensitivity check would cover only the stepping-stone re-ranker. The equal budgets (30 / 21),
+the five seeds and the single test run are not shortened.

@@ -1,0 +1,1 @@
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_lightgcn_c00 --kind lightgcn --max-minutes 25.0 --seed 0 --dim 32 --lr 0.0001 --l2 1e-06 --layers 2

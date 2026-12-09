@@ -1,4 +1,5 @@
-"""Learned scorers: B1 BPR-MF (Rendle et al., 2009) and B2 LightGCN (He et al., 2020).
+"""Learned scorers: B1 BPR-MF (Rendle et al., 2009), B2 LightGCN (He et al., 2020) and the
+proposed content-aware scorer (LightGCN + content, proposal section 6, "Encode" and "Score").
 
 Both are trained with the BPR loss on (user, positive, sampled negative) triples
 and L2 regularization on the embeddings used in the batch (as in LightGCN's paper).
@@ -60,15 +61,55 @@ class LightGCN(MF):
         return e[:self.U], e[self.U:]
 
 
+class ContentLightGCN(LightGCN):
+    """Proposed scorer: LightGCN whose layer-0 item embedding is ID + MLP(content).
+
+    content x_i = [Sentence-BERT text vector | one-hot cuisine | multi-hot course tags].
+    The MLP fuses x_i into a d-dim vector f(x_i) (d = 64 in the chosen configuration; this
+    vector is also the item vector of the bridge term). Content dropout in the style of
+    DropoutNet (Volkovs et al., 2017): during training, each item's ID embedding is set to
+    zero with probability p at every step, so the item must be scored from f(x_i) alone.
+    """
+
+    def __init__(self, n_users, n_items, dim, layers, history, content: np.ndarray,
+                 dropout: float, hidden: int = 256):
+        super().__init__(n_users, n_items, dim, layers, history)
+        self.register_buffer("x", torch.from_numpy(content.astype(np.float32)))
+        self.mlp = nn.Sequential(nn.Linear(content.shape[1], hidden), nn.ReLU(),
+                                 nn.Linear(hidden, dim))
+        self.p = dropout
+
+    def content_vec(self):
+        return self.mlp(self.x)
+
+    def final(self):
+        ids = self.item.weight
+        if self.training and self.p > 0:
+            keep = (torch.rand(ids.shape[0], 1, device=ids.device) >= self.p).float()
+            ids = ids * keep
+        e = torch.cat([self.user.weight, ids + self.content_vec()])
+        acc = [e]
+        for _ in range(self.layers):
+            e = torch.sparse.mm(self.A, e)
+            acc.append(e)
+        e = torch.stack(acc).mean(0)
+        return e[:self.U], e[self.U:]
+
+
 class Trainer:
     """Fits a scorer with BPR; keeps the epoch with the best validation NDCG@10."""
 
     def __init__(self, kind="lightgcn", dim=64, layers=2, lr=1e-3, l2=1e-4, batch=2048,
                  epochs=300, eval_every=5, patience=10, seed=0, log=print, max_minutes=None,
-                 device=None):
+                 device=None, dropout=0.5, content=None):
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         self.cfg = dict(kind=kind, dim=dim, layers=layers, lr=lr, l2=l2, batch=batch,
                         epochs=epochs, eval_every=eval_every, patience=patience, seed=seed)
+        if kind == "content":
+            self.cfg["dropout"] = dropout
+            if content is None:
+                raise ValueError("the content scorer needs item content features")
+        self.content = content
         self.log, self.max_minutes = log, max_minutes
         self.history_log = []
 
@@ -76,7 +117,11 @@ class Trainer:
         c = self.cfg
         if c["kind"] == "bpr":
             return MF(split.n_users, split.n_items, c["dim"]).to(self.device)
-        m = LightGCN(split.n_users, split.n_items, c["dim"], c["layers"], split.history)
+        if c["kind"] == "content":
+            m = ContentLightGCN(split.n_users, split.n_items, c["dim"], c["layers"],
+                                split.history, self.content, c["dropout"])
+        else:
+            m = LightGCN(split.n_users, split.n_items, c["dim"], c["layers"], split.history)
         m.A = m.A.to(self.device)
         return m.to(self.device)
 
@@ -160,6 +205,9 @@ class Trainer:
         self.model.load_state_dict(best_state)
         self.best_val_ndcg10 = best
         self.U_emb, self.I_emb = self._embeddings()
+        if c["kind"] == "content":
+            with torch.no_grad():
+                self.content_emb = self.model.content_vec().cpu().numpy()
         return self
 
     # harness interface

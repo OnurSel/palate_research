@@ -1,0 +1,12 @@
+{
+  "scorer": "B2_LightGCN_default",
+  "vec": "sbert",
+  "pool": 100,
+  "users": 15553,
+  "bridge_p5": 0.7355565428733826,
+  "bridge_p95": 0.8784503936767578,
+  "bridge_min": 0.5708323121070862,
+  "bridge_max": 0.9592700600624084,
+  "within_user_sd_bridge": 0.03217100352048874,
+  "within_user_sd_rhat": 0.20069299030603951
+}

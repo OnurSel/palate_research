@@ -1,0 +1,216 @@
+{
+  "seed": 2026,
+  "max_minutes": 25.0,
+  "configs": [
+    {
+      "id": "lightgcn_c00",
+      "dim": 32,
+      "lr": 0.0001,
+      "l2": 1e-06,
+      "layers": 2
+    },
+    {
+      "id": "lightgcn_c01",
+      "dim": 32,
+      "lr": 0.0001,
+      "l2": 1e-05,
+      "layers": 2
+    },
+    {
+      "id": "lightgcn_c02",
+      "dim": 32,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 1
+    },
+    {
+      "id": "lightgcn_c03",
+      "dim": 32,
+      "lr": 0.0005,
+      "l2": 1e-06,
+      "layers": 1
+    },
+    {
+      "id": "lightgcn_c04",
+      "dim": 32,
+      "lr": 0.0005,
+      "l2": 1e-06,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c05",
+      "dim": 32,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c06",
+      "dim": 32,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 1
+    },
+    {
+      "id": "lightgcn_c07",
+      "dim": 32,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c08",
+      "dim": 64,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c09",
+      "dim": 64,
+      "lr": 0.0005,
+      "l2": 1e-06,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c10",
+      "dim": 64,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c11",
+      "dim": 64,
+      "lr": 0.0005,
+      "l2": 0.0001,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c12",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 1
+    },
+    {
+      "id": "lightgcn_c13",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c14",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 1
+    },
+    {
+      "id": "lightgcn_c15",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 2
+    },
+    {
+      "id": "lightgcn_c16",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 1
+    },
+    {
+      "id": "lightgcn_c17",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c18",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 1e-05,
+      "layers": 2
+    },
+    {
+      "id": "lightgcn_c19",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 1e-05,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c20",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 1
+    },
+    {
+      "id": "lightgcn_c21",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 2
+    },
+    {
+      "id": "lightgcn_c22",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c23",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 0.0001,
+      "layers": 2
+    },
+    {
+      "id": "lightgcn_c24",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 0.0001,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c25",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 1
+    },
+    {
+      "id": "lightgcn_c26",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c27",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 1
+    },
+    {
+      "id": "lightgcn_c28",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 3
+    },
+    {
+      "id": "lightgcn_c29",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 2
+    }
+  ]
+}
