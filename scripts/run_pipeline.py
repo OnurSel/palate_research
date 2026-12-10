@@ -14,6 +14,7 @@ FROZEN.json is NOT written here: freezing (and the fallback decision) is done by
 Usage: python scripts/run_pipeline.py
 """
 import json
+import os
 import subprocess
 import sys
 import time
@@ -22,6 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TUN = ROOT / "outputs" / "tuning"
 PY = [sys.executable, "-W", "ignore"]
+# one BLAS thread: many threads fight the GPU training process and make re-ranking ~100x slower
+ENV = {**os.environ, "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
 
 
 def log(*a):
@@ -45,11 +48,11 @@ def ref_recall():
     return max(recall(i) for i in ids)
 
 
-def sh(args, logname):
+def sh(args, logname, env=ENV):
     log("run", " ".join(map(str, args)))
     with open(ROOT / "outputs" / "logs" / f"{logname}.txt", "a", encoding="utf-8") as f:
         subprocess.run(PY + [str(a) for a in args], stdout=f, stderr=subprocess.STDOUT,
-                       check=True, cwd=ROOT)
+                       check=True, cwd=ROOT, env=env)
 
 
 def rerank(scorer, methods, ref, tag="", vec="sbert", force=False):
@@ -71,7 +74,7 @@ log("best content scorer", C)
 rerank(C, ["SS"], ref_recall(), vec="content")
 if not (TUN / f"spread_{C}.txt").exists():
     out = subprocess.run(PY + ["scripts/bridge_spread.py", C, "--vec", "content"], cwd=ROOT,
-                         capture_output=True, text=True, check=True).stdout
+                         capture_output=True, text=True, check=True, env=ENV).stdout
     (TUN / f"spread_{C}.txt").write_text(out)
 rerank(L, ["SS"], ref_recall(), tag="FB_")
 
@@ -83,7 +86,7 @@ rerank(C, ["SS"], ref, vec="content")
 rerank(L, ["SS"], ref, tag="FB_")
 
 for kind in ("lightgcn", "content", "bpr"):
-    sh(["scripts/run_seeds.py", kind], f"seeds_{kind}")
+    sh(["scripts/run_seeds.py", kind], f"seeds_{kind}", env=os.environ)   # GPU: no thread limit
 
 if not (TUN / f"rerank_msens_{L}.csv").exists():
     sh(["scripts/tune_rerank.py", L, "--methods", "B4,B6", "--ref-recall", ref, "--m-sens"],

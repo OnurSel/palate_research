@@ -1,0 +1,246 @@
+{
+  "seed": 2026,
+  "max_minutes": 25.0,
+  "configs": [
+    {
+      "id": "content_c00",
+      "dim": 32,
+      "lr": 0.0001,
+      "l2": 1e-06,
+      "layers": 2,
+      "dropout": 0.7
+    },
+    {
+      "id": "content_c01",
+      "dim": 32,
+      "lr": 0.0001,
+      "l2": 1e-05,
+      "layers": 3,
+      "dropout": 0.7
+    },
+    {
+      "id": "content_c02",
+      "dim": 32,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 2,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c03",
+      "dim": 32,
+      "lr": 0.0005,
+      "l2": 1e-06,
+      "layers": 1,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c04",
+      "dim": 32,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 1,
+      "dropout": 0.7
+    },
+    {
+      "id": "content_c05",
+      "dim": 32,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 2,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c06",
+      "dim": 32,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 2,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c07",
+      "dim": 32,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 3,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c08",
+      "dim": 32,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 3,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c09",
+      "dim": 64,
+      "lr": 0.0001,
+      "l2": 1e-06,
+      "layers": 1,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c10",
+      "dim": 64,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 2,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c11",
+      "dim": 64,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 3,
+      "dropout": 0.7
+    },
+    {
+      "id": "content_c12",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 2,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c13",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 3,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c14",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 1,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c15",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 3,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c16",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 3,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c17",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 3,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c18",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 1e-06,
+      "layers": 1,
+      "dropout": 0.7
+    },
+    {
+      "id": "content_c19",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 1e-05,
+      "layers": 1,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c20",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 1e-05,
+      "layers": 3,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c21",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 1,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c22",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 1,
+      "dropout": 0.7
+    },
+    {
+      "id": "content_c23",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 3,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c24",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 1e-06,
+      "layers": 3,
+      "dropout": 0.7
+    },
+    {
+      "id": "content_c25",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 3,
+      "dropout": 0.5
+    },
+    {
+      "id": "content_c26",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 1,
+      "dropout": 0.7
+    },
+    {
+      "id": "content_c27",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 3,
+      "dropout": 0.3
+    },
+    {
+      "id": "content_c28",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 1,
+      "dropout": 0.7
+    },
+    {
+      "id": "content_c29",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 3,
+      "dropout": 0.7
+    }
+  ]
+}

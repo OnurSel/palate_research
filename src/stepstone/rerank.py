@@ -130,13 +130,7 @@ class MMR:
         out = np.empty((len(users), k), dtype=np.int64)
         for b in range(len(users)):
             c, rel, lab = cand[b], r[b], lab_all[cand[b]]
-            if self.vec is not None:
-                v = self.vec[c]
-                sim = (1 + v @ v.T) / 2
-            else:
-                sim = np.zeros((len(c), len(c)))
-            same = (lab[:, None] == lab[None, :]) & (lab[:, None] >= 0)
-            sim = np.where(same, 1.0, sim)
+            v = self.vec[c] if self.vec is not None else None
             chosen = []
             used = np.zeros(split.label_id.max() + 2)        # last slot = unlabeled, never capped
             lab_i = np.where(lab >= 0, lab, len(used) - 1)
@@ -153,6 +147,10 @@ class MMR:
                 chosen.append(j)
                 avail[j] = False
                 used[lab_i[j]] += 1
-                maxsim = np.maximum(maxsim, sim[:, j])
+                # column j of the similarity matrix, computed only for chosen items
+                col = (1 + v @ v[j]) / 2 if v is not None else np.zeros(len(c))
+                if lab[j] >= 0:
+                    col = np.where(lab == lab[j], 1.0, col)
+                maxsim = np.maximum(maxsim, col)
             out[b] = c[chosen]
         return out

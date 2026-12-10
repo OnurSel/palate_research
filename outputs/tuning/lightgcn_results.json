@@ -1,0 +1,314 @@
+{
+  "best": {
+    "id": "lightgcn_c28",
+    "dim": 128,
+    "lr": 0.001,
+    "l2": 1e-05,
+    "layers": 3,
+    "best_epoch": 70,
+    "val_ndcg10": 0.013906262468806534,
+    "minutes": 25.61066780090332
+  },
+  "all": [
+    {
+      "id": "lightgcn_c28",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 3,
+      "best_epoch": 70,
+      "val_ndcg10": 0.013906262468806534,
+      "minutes": 25.61066780090332
+    },
+    {
+      "id": "lightgcn_c26",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 3,
+      "best_epoch": 70,
+      "val_ndcg10": 0.013876222231065433,
+      "minutes": 26.055612576007842
+    },
+    {
+      "id": "lightgcn_c22",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 3,
+      "best_epoch": 90,
+      "val_ndcg10": 0.013781734458047097,
+      "minutes": 25.577890185515084
+    },
+    {
+      "id": "lightgcn_c24",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 0.0001,
+      "layers": 3,
+      "best_epoch": 90,
+      "val_ndcg10": 0.01371394038888394,
+      "minutes": 25.41717871427536
+    },
+    {
+      "id": "lightgcn_c13",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 3,
+      "best_epoch": 45,
+      "val_ndcg10": 0.013586414945764987,
+      "minutes": 16.699326241016387
+    },
+    {
+      "id": "lightgcn_c23",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 0.0001,
+      "layers": 2,
+      "best_epoch": 80,
+      "val_ndcg10": 0.013574293662438649,
+      "minutes": 25.810061609745027
+    },
+    {
+      "id": "lightgcn_c05",
+      "dim": 32,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 3,
+      "best_epoch": 135,
+      "val_ndcg10": 0.013570191762607547,
+      "minutes": 25.48147328297297
+    },
+    {
+      "id": "lightgcn_c09",
+      "dim": 64,
+      "lr": 0.0005,
+      "l2": 1e-06,
+      "layers": 3,
+      "best_epoch": 90,
+      "val_ndcg10": 0.013569731968939725,
+      "minutes": 26.023470548788705
+    },
+    {
+      "id": "lightgcn_c10",
+      "dim": 64,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 3,
+      "best_epoch": 90,
+      "val_ndcg10": 0.013541539117380872,
+      "minutes": 26.04890093008677
+    },
+    {
+      "id": "lightgcn_c21",
+      "dim": 128,
+      "lr": 0.0005,
+      "l2": 1e-05,
+      "layers": 2,
+      "best_epoch": 80,
+      "val_ndcg10": 0.013529128998096206,
+      "minutes": 25.932651444276175
+    },
+    {
+      "id": "lightgcn_c17",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 3,
+      "best_epoch": 45,
+      "val_ndcg10": 0.013524388821876317,
+      "minutes": 16.58244109948476
+    },
+    {
+      "id": "lightgcn_c11",
+      "dim": 64,
+      "lr": 0.0005,
+      "l2": 0.0001,
+      "layers": 3,
+      "best_epoch": 90,
+      "val_ndcg10": 0.01351391094908786,
+      "minutes": 25.288934818903606
+    },
+    {
+      "id": "lightgcn_c29",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 2,
+      "best_epoch": 30,
+      "val_ndcg10": 0.013463002522633306,
+      "minutes": 16.099665852387748
+    },
+    {
+      "id": "lightgcn_c07",
+      "dim": 32,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 3,
+      "best_epoch": 130,
+      "val_ndcg10": 0.013413771051246005,
+      "minutes": 25.42040822505951
+    },
+    {
+      "id": "lightgcn_c04",
+      "dim": 32,
+      "lr": 0.0005,
+      "l2": 1e-06,
+      "layers": 3,
+      "best_epoch": 145,
+      "val_ndcg10": 0.013390444468218798,
+      "minutes": 25.466753586133322
+    },
+    {
+      "id": "lightgcn_c15",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 2,
+      "best_epoch": 55,
+      "val_ndcg10": 0.013171707669034726,
+      "minutes": 13.27975427309672
+    },
+    {
+      "id": "lightgcn_c25",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 1,
+      "best_epoch": 25,
+      "val_ndcg10": 0.012594972177038328,
+      "minutes": 8.598834264278413
+    },
+    {
+      "id": "lightgcn_c27",
+      "dim": 128,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 1,
+      "best_epoch": 25,
+      "val_ndcg10": 0.012593061959490079,
+      "minutes": 8.657992295424144
+    },
+    {
+      "id": "lightgcn_c12",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-06,
+      "layers": 1,
+      "best_epoch": 25,
+      "val_ndcg10": 0.012538969242691187,
+      "minutes": 6.40671885808309
+    },
+    {
+      "id": "lightgcn_c14",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 1,
+      "best_epoch": 25,
+      "val_ndcg10": 0.012538069480731344,
+      "minutes": 5.412572157382965
+    },
+    {
+      "id": "lightgcn_c16",
+      "dim": 64,
+      "lr": 0.001,
+      "l2": 0.0001,
+      "layers": 1,
+      "best_epoch": 25,
+      "val_ndcg10": 0.012496359055636954,
+      "minutes": 5.3297820289929705
+    },
+    {
+      "id": "lightgcn_c19",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 1e-05,
+      "layers": 3,
+      "best_epoch": 25,
+      "val_ndcg10": 0.0124152761531072,
+      "minutes": 21.16942307551702
+    },
+    {
+      "id": "lightgcn_c18",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 1e-05,
+      "layers": 2,
+      "best_epoch": 20,
+      "val_ndcg10": 0.01235795124351183,
+      "minutes": 13.939936824639638
+    },
+    {
+      "id": "lightgcn_c20",
+      "dim": 128,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 1,
+      "best_epoch": 30,
+      "val_ndcg10": 0.012346908463686738,
+      "minutes": 9.223522563775381
+    },
+    {
+      "id": "lightgcn_c08",
+      "dim": 64,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 3,
+      "best_epoch": 25,
+      "val_ndcg10": 0.012342005438318456,
+      "minutes": 16.315027419726054
+    },
+    {
+      "id": "lightgcn_c03",
+      "dim": 32,
+      "lr": 0.0005,
+      "l2": 1e-06,
+      "layers": 1,
+      "best_epoch": 90,
+      "val_ndcg10": 0.012339842316819805,
+      "minutes": 7.895627987384796
+    },
+    {
+      "id": "lightgcn_c00",
+      "dim": 32,
+      "lr": 0.0001,
+      "l2": 1e-06,
+      "layers": 2,
+      "best_epoch": 20,
+      "val_ndcg10": 0.012258336674694285,
+      "minutes": 7.030768692493439
+    },
+    {
+      "id": "lightgcn_c01",
+      "dim": 32,
+      "lr": 0.0001,
+      "l2": 1e-05,
+      "layers": 2,
+      "best_epoch": 20,
+      "val_ndcg10": 0.012258336674694285,
+      "minutes": 7.070408499240875
+    },
+    {
+      "id": "lightgcn_c02",
+      "dim": 32,
+      "lr": 0.0001,
+      "l2": 0.0001,
+      "layers": 1,
+      "best_epoch": 30,
+      "val_ndcg10": 0.012230496784107337,
+      "minutes": 4.490211776892344
+    },
+    {
+      "id": "lightgcn_c06",
+      "dim": 32,
+      "lr": 0.001,
+      "l2": 1e-05,
+      "layers": 1,
+      "best_epoch": 15,
+      "val_ndcg10": 0.01220821475349336,
+      "minutes": 3.656838830312093
+    }
+  ]
+}
