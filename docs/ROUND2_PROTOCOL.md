@@ -51,7 +51,8 @@ The drawn configurations are listed in `scripts/tune_rerank.py` (function `ss_gr
 
 **Selection rule (unchanged, the same for all three).** Highest validation New-Cuisine HR@10
 among configurations with Recall@10 ≥ 0.95 × the best baseline's validation Recall@10. If none
-passes, the highest Recall@10. The bridge form is chosen by the same rule inside the 21. The best
+passes, the highest Recall@10. The best baseline is the higher of the tuned B1 and B2 scorers
+(their best tuning run, validation Recall@10); B4 and B6 are themselves chosen by this rule. The bridge form is chosen by the same rule inside the 21. The best
 configuration of **each** form is reported as well (feedback item 7).
 
 **Re-checks.** The bridge spread (within-user standard deviation over untried-cuisine candidates)
@@ -65,6 +66,10 @@ configurations.
 The chosen scorer configurations are trained with seeds 0–4. The re-rankers run on each seed's
 scorer, and per-user metrics are averaged over seeds before the user bootstrap. The same tables
 are repeated without the 1,665 users whose validation and test items have the same date.
+
+**Automation.** `scripts/run_pipeline.py` runs steps M1–M3 in this order once tuning ends
+(re-ranking searches, bridge spread, seeds, m-sensitivity). Freezing and the fallback decision
+are done by hand.
 
 ## 4. Dates
 
