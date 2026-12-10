@@ -130,6 +130,9 @@ if __name__ == "__main__":
     ap.add_argument("--bridge-vec", choices=["sbert", "content"], default="sbert")
     ap.add_argument("--ref-recall", type=float, required=True)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--m-sens", action="store_true",
+                    help="rerun the selected configuration of each method with m = 1, 2, 3 "
+                         "(validation sensitivity check; reads rerank_<tag>selected_<scorer>.json)")
     a = ap.parse_args()
 
     split = load_split("val")
@@ -138,6 +141,17 @@ if __name__ == "__main__":
     bridge_vec = sbert if a.bridge_vec == "sbert" else unit(scorer.content)
     out = ROOT / "outputs" / "tuning"
     out.mkdir(parents=True, exist_ok=True)
+    if a.m_sens:
+        sel = json.loads((out / f"rerank_{a.tag}selected_{a.scorer}.json").read_text())["selected"]
+        keys = ("method", "w", "lam", "beta", "form", "pool")
+        configs = []
+        for meth in a.methods.split(","):
+            base = {k: v for k, v in sel[meth].items() if k in keys and v == v}  # drop NaN
+            base["pool"] = int(base["pool"])
+            configs += [{**base, "m": m} for m in (1, 2, 3)]
+        df = pd.DataFrame(run(configs, a.scorer, split, scorer, sbert, bridge_vec, a.tag))
+        df.to_csv(out / f"rerank_{a.tag}msens_{a.scorer}.csv", index=False)
+        raise SystemExit(0)
     summary = {}
     for meth in a.methods.split(","):
         rows = run(grid(meth), a.scorer, split, scorer, sbert, bridge_vec, a.tag)
