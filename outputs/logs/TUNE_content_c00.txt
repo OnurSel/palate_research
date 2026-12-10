@@ -1,0 +1,6 @@
+  device cuda, config {'kind': 'content', 'dim': 32, 'layers': 2, 'lr': 0.0001, 'l2': 1e-06, 'batch': 2048, 'epochs': 300, 'eval_every': 5, 'patience': 10, 'seed': 0, 'dropout': 0.7}
+  ep   5 loss 0.5592 valNDCG@10 0.0119 valRecall@10 0.0244 (0.6 min)
+  ep  10 loss 0.5378 valNDCG@10 0.0120 valRecall@10 0.0252 (1.1 min)
+  ep  15 loss 0.5284 valNDCG@10 0.0120 valRecall@10 0.0251 (150.5 min)
+  time budget reached
+{"method": "TUNE_content_c00", "phase": "val", "Recall@5": 0.0132, "NDCG@5": 0.0082, "NewCuisineHR@5": 0.0119, "Coverage@5": 1.4755, "Novelty@5": 4.7092, "Recall@10": 0.0252, "NDCG@10": 0.012, "NewCuisineHR@10": 0.0311, "Coverage@10": 2.5953, "Novelty@10": 4.8958, "Recall@20": 0.0431, "NDCG@20": 0.0165, "NewCuisineHR@20": 0.0459, "Coverage@20": 3.7815, "Novelty@20": 5.1977, "NewCuisineHR_noUS@5": 0.0076, "NewCuisineHR_noUS@10": 0.0244, "NewCuisineHR_noUS@20": 0.0357, "Gini@5": 0.9998, "GlobalCoverage@5": 9.0, "Gini@10": 0.9996, "GlobalCoverage@10": 13.0, "Gini@20": 0.9992, "GlobalCoverage@20": 16.0, "seconds": 10.3}
