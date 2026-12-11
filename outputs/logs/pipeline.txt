@@ -2,3 +2,4 @@
 12-10 16:48 run scripts/tune_rerank.py TUNE_lightgcn_c28 --methods CAP,B4,B6 --ref-recall 0.027613289285046437 --bridge-vec sbert --tag 
 12-10 19:20 best LightGCN TUNE_lightgcn_c28
 12-10 19:20 run scripts/tune_rerank.py TUNE_lightgcn_c28 --methods CAP,B4,B6 --ref-recall 0.027613289285046437 --bridge-vec sbert --tag 
+12-11 10:51 best LightGCN TUNE_lightgcn_c28

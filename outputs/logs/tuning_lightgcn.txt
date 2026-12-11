@@ -30,3 +30,5 @@ C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_lightgcn_c
 C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_lightgcn_c28 --kind lightgcn --max-minutes 25.0 --seed 0 --dim 128 --lr 0.001 --l2 1e-05 --layers 3
 C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_lightgcn_c29 --kind lightgcn --max-minutes 25.0 --seed 0 --dim 128 --lr 0.001 --l2 0.0001 --layers 2
 best: {'id': 'lightgcn_c28', 'dim': 128, 'lr': 0.001, 'l2': 1e-05, 'layers': 3, 'best_epoch': 70, 'val_ndcg10': 0.013906262468806534, 'minutes': 25.61066780090332}
+best: {'id': 'lightgcn_c28', 'dim': 128, 'lr': 0.001, 'l2': 1e-05, 'layers': 3, 'best_epoch': 70, 'val_ndcg10': 0.013906262468806534, 'minutes': 25.61066780090332}
+best: {'id': 'lightgcn_c28', 'dim': 128, 'lr': 0.001, 'l2': 1e-05, 'layers': 3, 'best_epoch': 70, 'val_ndcg10': 0.013906262468806534, 'minutes': 25.61066780090332}

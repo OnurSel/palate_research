@@ -1,0 +1,23 @@
+  device cuda, config {'kind': 'content', 'dim': 64, 'layers': 3, 'lr': 0.0005, 'l2': 1e-05, 'batch': 2048, 'epochs': 300, 'eval_every': 5, 'patience': 10, 'seed': 0, 'dropout': 0.7}
+  ep   5 loss 0.5137 valNDCG@10 0.0123 valRecall@10 0.0252 (1.3 min)
+  ep  10 loss 0.4633 valNDCG@10 0.0129 valRecall@10 0.0272 (2.6 min)
+  ep  15 loss 0.4285 valNDCG@10 0.0130 valRecall@10 0.0274 (3.9 min)
+  ep  20 loss 0.4058 valNDCG@10 0.0129 valRecall@10 0.0272 (5.2 min)
+  ep  25 loss 0.3885 valNDCG@10 0.0132 valRecall@10 0.0273 (6.6 min)
+  ep  30 loss 0.3777 valNDCG@10 0.0131 valRecall@10 0.0270 (7.9 min)
+  ep  35 loss 0.3648 valNDCG@10 0.0132 valRecall@10 0.0273 (9.2 min)
+  ep  40 loss 0.3561 valNDCG@10 0.0132 valRecall@10 0.0272 (10.5 min)
+  ep  45 loss 0.3463 valNDCG@10 0.0133 valRecall@10 0.0269 (11.8 min)
+  ep  50 loss 0.3378 valNDCG@10 0.0133 valRecall@10 0.0271 (13.1 min)
+  ep  55 loss 0.3314 valNDCG@10 0.0136 valRecall@10 0.0271 (14.4 min)
+  ep  60 loss 0.3243 valNDCG@10 0.0135 valRecall@10 0.0274 (15.8 min)
+  ep  65 loss 0.3182 valNDCG@10 0.0138 valRecall@10 0.0276 (17.1 min)
+  ep  70 loss 0.3117 valNDCG@10 0.0138 valRecall@10 0.0276 (18.4 min)
+  ep  75 loss 0.3055 valNDCG@10 0.0140 valRecall@10 0.0280 (19.7 min)
+  ep  80 loss 0.3009 valNDCG@10 0.0141 valRecall@10 0.0280 (21.0 min)
+  ep  85 loss 0.2945 valNDCG@10 0.0141 valRecall@10 0.0280 (22.3 min)
+  ep  90 loss 0.2893 valNDCG@10 0.0140 valRecall@10 0.0278 (23.6 min)
+  ep  95 loss 0.2836 valNDCG@10 0.0141 valRecall@10 0.0282 (24.9 min)
+  ep 100 loss 0.2794 valNDCG@10 0.0140 valRecall@10 0.0280 (26.2 min)
+  time budget reached
+{"method": "TUNE_content_c11", "phase": "val", "Recall@5": 0.0159, "NDCG@5": 0.0103, "NewCuisineHR@5": 0.0164, "Coverage@5": 1.5756, "Novelty@5": 5.2225, "Recall@10": 0.028, "NDCG@10": 0.0141, "NewCuisineHR@10": 0.0295, "Coverage@10": 2.547, "Novelty@10": 5.443, "Recall@20": 0.0464, "NDCG@20": 0.0188, "NewCuisineHR@20": 0.0463, "Coverage@20": 3.643, "Novelty@20": 5.7859, "NewCuisineHR_noUS@5": 0.0124, "NewCuisineHR_noUS@10": 0.0244, "NewCuisineHR_noUS@20": 0.0363, "Gini@5": 0.998, "GlobalCoverage@5": 25.0, "Gini@10": 0.9964, "GlobalCoverage@10": 25.0, "Gini@20": 0.9935, "GlobalCoverage@20": 25.0, "seconds": 8.1}
