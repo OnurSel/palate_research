@@ -158,7 +158,10 @@ class Trainer:
         H = split.history.tocoo()
         users, pos = H.row.astype(np.int64), H.col.astype(np.int64)
         Hcsr = split.history.tocsr()
-        best, best_state, bad, t0 = -1.0, None, 0, time.time()
+        best, best_state, bad = -1.0, None, 0
+        # training time, not wall time: a gap > 3 min between epochs (no epoch takes that long)
+        # means the computer slept, and the gap is not counted against the time budget
+        active, t_last = 0.0, time.time()
         for ep in range(1, c["epochs"] + 1):
             self.model.train()
             perm = rng.permutation(len(users))
@@ -186,7 +189,11 @@ class Trainer:
                 total += loss.item() * len(b)
             if ep % c["eval_every"] == 0 or ep == c["epochs"]:
                 ndcg, rec = self._val_ndcg(split, val_targets)
-                mins = (time.time() - t0) / 60
+            now = time.time()
+            active += min(now - t_last, 180.0)
+            t_last = now
+            if ep % c["eval_every"] == 0 or ep == c["epochs"]:
+                mins = active / 60
                 self.history_log.append(dict(epoch=ep, loss=total / len(users),
                                              val_ndcg10=ndcg, val_recall10=rec, minutes=mins))
                 self.log(f"  ep {ep:3d} loss {total/len(users):.4f} valNDCG@10 {ndcg:.4f} "

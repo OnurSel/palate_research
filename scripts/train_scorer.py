@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from stepstone.evaluate import load_split, evaluate  # noqa: E402
 from stepstone.models import Trainer  # noqa: E402
+
+if sys.platform == "win32":   # keep the computer awake while this process trains (no setting changed)
+    import ctypes
+    ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)  # CONTINUOUS | SYSTEM_REQUIRED
 from stepstone.content import item_content  # noqa: E402
 
 ap = argparse.ArgumentParser()

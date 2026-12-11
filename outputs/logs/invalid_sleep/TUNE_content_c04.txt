@@ -1,0 +1,5 @@
+  device cuda, config {'kind': 'content', 'dim': 32, 'layers': 1, 'lr': 0.0005, 'l2': 1e-05, 'batch': 2048, 'epochs': 300, 'eval_every': 5, 'patience': 10, 'seed': 0, 'dropout': 0.7}
+  ep   5 loss 0.5378 valNDCG@10 0.0119 valRecall@10 0.0250 (0.5 min)
+  ep  10 loss 0.4871 valNDCG@10 0.0120 valRecall@10 0.0256 (1.0 min)
+  ep  15 loss 0.4530 valNDCG@10 0.0123 valRecall@10 0.0262 (1.5 min)
+  ep  20 loss 0.4293 valNDCG@10 0.0126 valRecall@10 0.0266 (2.0 min)

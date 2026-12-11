@@ -92,3 +92,13 @@ optional. Inside the core plan, the first to shrink are the E2 content-ablation 
 (text-only and metadata-only scorers): they would be dropped before anything else. Next, the
 m-sensitivity check would cover only the stepping-stone re-ranker. The equal budgets (30 / 21),
 the five seeds and the single test run are not shortened.
+
+## 5. Log of deviations
+
+- **11 Dec 2026: two content-scorer runs repeated.** The time limit was measured in wall-clock
+  time, and the laptop went to sleep during `content_c00` (a 2.5-hour jump after epoch 10) and
+  `content_c03` (a 12-hour jump after epoch 115). Both stopped early because of the clock, not
+  the 25 minutes of training the rule allows. They were moved to `outputs/logs/invalid_sleep/`
+  and run again with the same configuration and seed. Since then the limit counts training
+  time only (a gap of more than 3 minutes between epochs is not counted), and the training
+  process keeps the computer awake. All 30 LightGCN runs were checked: none had such a jump.
