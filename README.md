@@ -19,14 +19,20 @@ Food.com Recipes and Interactions (Majumder et al., 2019), from Kaggle:
 | B1 BPR-MF and B2 LightGCN scorers (own PyTorch code, GPU optional) | `sh scripts/run_default_scorers.sh` | `outputs/logs/`, `outputs/runs/val/B1_*`, `B2_*` |
 | Re-rankers on the LightGCN scorer: B4 MMR, B6 flat bonus, stepping-stone (β = 0 ablation included) | `python scripts/rerank_sweep.py`, `scripts/rerank_bridge_minmax.py` | `outputs/tables/rerank_*.csv`, `outputs/figures/tradeoff_val.png` |
 | E5 Palate case study: label-free text (SBERT) and image (CLIP) vectors, 10-NN label agreement | `python scripts/export_palate_catalog.py`, `download_palate_images.py`, `e5_palate_neighbours.py` | `outputs/tables/e5_neighbours.md` |
+| Equal-budget scorer tuning: B1, B2, proposed LightGCN + content | `sh scripts/run_tuning.sh` | `outputs/tuning/*_results.json` |
+| Re-ranking search (21 each), five seeds, m-sensitivity | `python scripts/run_pipeline.py` | `outputs/tuning/rerank_*`, `outputs/runs/val/SEED_*` |
+| E1/E2 tables with five seeds (validation) | `python scripts/final_eval.py val` | `outputs/tables/final_val.md` |
+| Why the bridge adds little (diagnostics) | `python scripts/diagnose_bridge.py` | `outputs/tables/diagnose_bridge.md` |
+| Additions of 13 Dec: adaptive bonus A1, content ablation | `python scripts/tune_rerank.py TUNE_lightgcn_c28 --methods A1 --tag A1_ --ref-recall R`, `run_ablation.py`, `added_eval.py` | `outputs/tables/added_val.md` |
 | Results tables with CIs and paired tests | `python scripts/results_table.py` | `outputs/tables/` |
 
-Tests: `python -m pytest -q tests` (25 tests)
+Tests: `python -m pytest -q tests` (31 tests)
 
-## Status (Round 1, December 2026)
-All numbers in `outputs/` are **preliminary and on the validation split only**. Scorers use
-their default configuration (seed 0); the tuning runs (30 scorer / 21 re-ranking
-configurations, 5 seeds) are still to come. The test split has not been opened.
+## Status (Round 2, December 2026)
+All numbers in `outputs/` are on the **validation split only**; the test split has not been opened.
+Tuning, re-ranking searches and five seeds are finished. The proposed method finds more new-cuisine
+dishes than LightGCN with the same cap and than MMR, and is level with a flat bonus (B6). The
+content ablation is still training. Protocol, dates and all deviations: `docs/ROUND2_PROTOCOL.md`.
 
 The Palate application itself (Flutter + Supabase) is in a separate, private repository;
 access is available on request. The catalog export reads only data that guests can see.
