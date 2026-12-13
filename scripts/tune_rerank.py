@@ -31,7 +31,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from stepstone.evaluate import load_split, evaluate, topk_from_scores  # noqa: E402
-from stepstone.rerank import SteppingStone, FlatBonus, MMR  # noqa: E402
+from stepstone.rerank import SteppingStone, FlatBonus, AdaptiveBonus, MMR  # noqa: E402
 
 POOLS = (50, 100, 200)
 B4_W = (0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9)
@@ -56,8 +56,8 @@ def ss_grid():
 def grid(method):
     if method == "B4":
         return [dict(method="B4", w=w, pool=p) for w, p in itertools.product(B4_W, POOLS)]
-    if method == "B6":
-        return [dict(method="B6", lam=l, pool=p) for l, p in itertools.product(B6_L, POOLS)]
+    if method in ("B6", "A1"):   # A1 (protocol section 7.2) gets exactly B6's grid
+        return [dict(method=method, lam=l, pool=p) for l, p in itertools.product(B6_L, POOLS)]
     if method == "CAP":   # B2 + cap m = 2, no bonus (reference, not part of any budget)
         return [dict(method="CAP", pool=p) for p in POOLS]
     return [dict(method="SS", lam=l, beta=b, form=f, pool=p) for l, b, f, p in ss_grid()]
@@ -66,8 +66,8 @@ def grid(method):
 def label(c):
     if c["method"] == "B4":
         return f"B4_w{c['w']}_p{c['pool']}_m{c.get('m', 2)}"
-    if c["method"] == "B6":
-        return f"B6_lam{c['lam']}_p{c['pool']}_m{c.get('m', 2)}"
+    if c["method"] in ("B6", "A1"):
+        return f"{c['method']}_lam{c['lam']}_p{c['pool']}_m{c.get('m', 2)}"
     if c["method"] == "CAP":
         return f"CAP_p{c['pool']}_m{c.get('m', 2)}"
     return f"SS_lam{c['lam']}_beta{c['beta']}_{c['form']}_p{c['pool']}_m{c.get('m', 2)}"
@@ -92,6 +92,8 @@ def build(c, scorer, sbert, bridge_vec):
         return MMR(scorer, w=c["w"], pool=c["pool"], m=m, item_vec=sbert)
     if c["method"] == "B6":
         return FlatBonus(scorer, lam=c["lam"], pool=c["pool"], m=m)
+    if c["method"] == "A1":
+        return AdaptiveBonus(scorer, lam=c["lam"], pool=c["pool"], m=m)
     if c["method"] == "CAP":
         return SteppingStone(scorer, lam=0, beta=0, pool=c["pool"], m=m)
     return SteppingStone(scorer, lam=c["lam"], beta=c["beta"], pool=c["pool"], m=m,

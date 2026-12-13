@@ -32,7 +32,7 @@ for form, c, mk, lab in [("none", "#88a2c4", "o", "Stepping-stone, β = 0"),
 ax.plot(cap["Recall@10"], cap["NewCuisineHR@10"], "P", ms=7, color="black", mfc="white",
         label="LightGCN + cap m = 2, no bonus")
 import json  # noqa: E402
-for name, lab, mk in [(f"TUNE_{b2}", "LightGCN (tuned)", "*"), (f"TUNE_{prop}", "Proposed scorer only", "X")]:
+for name, lab, mk in [(b2, "LightGCN (tuned)", "*"), (prop, "Proposed scorer only", "X")]:
     p = ref_runs / f"{name}.json"
     if p.exists():
         r = json.loads(p.read_text())

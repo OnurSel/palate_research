@@ -3,10 +3,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import scipy.sparse as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from stepstone.rerank import SteppingStone, FlatBonus, MMR  # noqa: E402
+from stepstone.rerank import SteppingStone, FlatBonus, AdaptiveBonus, MMR, openness  # noqa: E402
 
 
 class Stub:
@@ -72,3 +73,31 @@ def test_bridge_minmax_spreads_values_over_untried():
     _, _, _, _, bridge = ss.terms(np.array([0]), TinySplit)
     # untried: item 4 (cos 0) and item 6 (cos 0.6) -> scaled to 0 and 1; others 0
     assert np.allclose(bridge[0], [0, 0, 0, 0.0, 0, 1.0])
+
+
+class TwoUsers:
+    # user 0: A, A, A, A (never moves on); user 1: A, B, C, unlabeled; user 2: one labeled dish
+    label_id = np.array([0, 0, 0, 0, 1, 2, -1])
+    n_users, n_items = 3, 7
+    history = sp.csr_matrix(np.array([[1, 1, 1, 1, 0, 0, 0], [1, 0, 0, 0, 1, 1, 1],
+                                      [1, 0, 0, 0, 0, 0, 0]]))
+    inter = pd.DataFrame({"user_idx": [0, 0, 0, 0, 1, 1, 1, 1, 2],
+                          "item_idx": [0, 1, 2, 3, 0, 4, 5, 6, 0],
+                          "date": pd.to_datetime(["2010-01-01", "2010-01-02", "2010-01-03",
+                                                  "2010-01-04"] * 2 + ["2010-01-01"])})
+
+
+def test_openness_is_shrunk_share_of_new_cuisines_in_later_half():
+    # user 0: 0 of 2 new; user 1: earlier [A], later [B, C] -> 2 of 2; mean share = 0.5
+    o = openness(TwoUsers, weight=5)
+    assert np.allclose(o, [2.5 / 7, 4.5 / 7, 0.5])
+
+
+def test_adaptive_bonus_with_equal_openness_is_flat_bonus():
+    class M(AdaptiveBonus):
+        pass
+    m = M(Stub(SCORES), lam=0.6, pool=6, m=2)
+    m.g, m._g_for = np.array([1.0]), TinySplit
+    b6 = FlatBonus(Stub(SCORES), lam=0.6, pool=6, m=2)
+    assert (m.recommend(np.array([0]), 3, TinySplit)
+            == b6.recommend(np.array([0]), 3, TinySplit)).all()

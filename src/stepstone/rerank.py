@@ -117,6 +117,44 @@ class FlatBonus(SteppingStone):
         return out
 
 
+def openness(split, weight: float = 5.0) -> np.ndarray:
+    """(U,) how often a user recently moved to cuisines they had not tried before.
+
+    Labeled dishes of the history are ordered by date (item index breaks ties); the value is
+    the share of the later half whose cuisine is absent from the earlier half, shrunk to the
+    mean over users with `weight` pseudo-dishes. Users with < 2 labeled dishes get the mean.
+    Uses the history only, never the held-out item.
+    """
+    d = split.inter.sort_values(["user_idx", "date", "item_idx"])
+    lab = split.label_id[d["item_idx"].values]
+    u, lab = d["user_idx"].values[lab >= 0], lab[lab >= 0]
+    x, n = np.zeros(split.n_users), np.zeros(split.n_users)
+    start = np.searchsorted(u, np.arange(split.n_users + 1))
+    for k in range(split.n_users):
+        c = lab[start[k]:start[k + 1]]
+        if len(c) >= 2:
+            h = len(c) // 2
+            x[k], n[k] = (~np.isin(c[h:], c[:h])).sum(), len(c) - h
+    ok = n > 0
+    mean = (x[ok] / n[ok]).mean() if ok.any() else 0.0
+    return (x + weight * mean) / (n + weight)
+
+
+class AdaptiveBonus(SteppingStone):
+    """A1 (added 13 Dec 2026, post hoc): B6 whose bonus is scaled by the user's openness,
+    s = r̂ + λ'·g_u·1[cuisine untried], g_u = o_u / mean(o). With g_u = 1 this is B6."""
+
+    def recommend(self, users, k, split):
+        if getattr(self, "_g_for", None) is not split:
+            o = openness(split)
+            self.g, self._g_for = o / o.mean(), split
+        cand, r, _, untried, _ = self.terms(users, split)
+        out, rel = _capped(cand, r + self.lam * self.g[users][:, None] * untried,
+                           split.label_id, k, self.m)
+        self.relaxed += rel
+        return out
+
+
 class MMR:
     """B4: Carbonell & Goldstein (1998) with cuisines as topics, cap m."""
 
