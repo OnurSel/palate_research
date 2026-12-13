@@ -1,0 +1,12 @@
+{
+  "scorer": "TUNE_content_c16",
+  "vec": "content",
+  "pool": 100,
+  "users": 15316,
+  "bridge_p5": 0.4777337908744812,
+  "bridge_p95": 0.8542556166648865,
+  "bridge_min": 0.2560046911239624,
+  "bridge_max": 0.9945544600486755,
+  "within_user_sd_bridge": 0.08008875697851181,
+  "within_user_sd_rhat": 0.20079579665426864
+}
