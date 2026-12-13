@@ -1,0 +1,43 @@
+{
+  "status": "provisional, validation only; not frozen",
+  "proposed_scorer": "content",
+  "bridge_vec": "content",
+  "rerank": {
+    "B4": {
+      "method": "B4",
+      "w": 0.05,
+      "pool": 50,
+      "m": 2
+    },
+    "B6": {
+      "method": "B6",
+      "lam": 0.15,
+      "pool": 50,
+      "m": 2
+    },
+    "SS": {
+      "method": "SS",
+      "lam": 0.2,
+      "beta": 0.05,
+      "form": "minmax",
+      "pool": 50,
+      "m": 2
+    },
+    "SS_affine": {
+      "method": "SS",
+      "lam": 0.15,
+      "beta": 0.05,
+      "form": "affine",
+      "pool": 200,
+      "m": 2
+    },
+    "SS_minmax": {
+      "method": "SS",
+      "lam": 0.2,
+      "beta": 0.05,
+      "form": "minmax",
+      "pool": 50,
+      "m": 2
+    }
+  }
+}

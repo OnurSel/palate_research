@@ -3,3 +3,14 @@
 12-10 19:20 best LightGCN TUNE_lightgcn_c28
 12-10 19:20 run scripts/tune_rerank.py TUNE_lightgcn_c28 --methods CAP,B4,B6 --ref-recall 0.027613289285046437 --bridge-vec sbert --tag 
 12-11 10:51 best LightGCN TUNE_lightgcn_c28
+12-13 09:26 best LightGCN TUNE_lightgcn_c28
+12-13 11:46 best content scorer TUNE_content_c16
+12-13 11:46 run scripts/tune_rerank.py TUNE_content_c16 --methods SS --ref-recall 0.027613289285046437 --bridge-vec content --tag 
+12-13 11:50 run scripts/tune_rerank.py TUNE_lightgcn_c28 --methods SS --ref-recall 0.027613289285046437 --bridge-vec sbert --tag FB_
+12-13 12:53 reference Recall@10 0.027613289285046437
+12-13 12:53 run scripts/run_seeds.py lightgcn
+12-13 15:00 run scripts/run_seeds.py content
+12-13 17:05 run scripts/run_seeds.py bpr
+12-13 17:21 run scripts/tune_rerank.py TUNE_lightgcn_c28 --methods B4,B6 --ref-recall 0.027613289285046437 --m-sens
+12-13 17:23 run scripts/tune_rerank.py TUNE_content_c16 --methods SS --ref-recall 0.027613289285046437 --bridge-vec content --m-sens
+12-13 17:23 pipeline done

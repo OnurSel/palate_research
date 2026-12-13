@@ -31,7 +31,10 @@ if phase == "test" and "--i-am-sure" not in sys.argv:
 SEEDS = range(5)
 METRICS = ["Recall@10", "NDCG@10", "NewCuisineHR@10", "NewCuisineHR_noUS@10", "Coverage@10",
            "ILD@10", "Novelty@10"]
-F = json.loads((ROOT / "outputs" / "tuning" / "FROZEN.json").read_text())
+cfg_file = ROOT / "outputs" / "tuning" / "FROZEN.json"
+if phase == "val" and not cfg_file.exists():      # before the freeze: validation only
+    cfg_file = cfg_file.with_name("PROVISIONAL.json")
+F = json.loads(cfg_file.read_text())
 split = load_split(phase, allow_test=(phase == "test"))
 sbert = np.load(ROOT / "data" / "processed" / "item_text_sbert.npy")
 runs = ROOT / "outputs" / "runs" / phase
@@ -120,8 +123,8 @@ def table(title, others, mask=None):
 
 same = same_day_users(phase)
 lines = [f"Phase: {phase}. Seeds: {len(SEEDS)} (per-user metrics averaged over seeds). "
-         f"Mean [95% bootstrap CI over users, 10,000 resamples]. Frozen configurations: "
-         f"outputs/tuning/FROZEN.json.", ""]
+         f"Mean [95% bootstrap CI over users, 10,000 resamples]. Configurations: "
+         f"outputs/tuning/{cfg_file.name}.", ""]
 lines += table("E1 main comparison (all users)", E1)
 lines += table(f"E1 without the {int(same.sum())} same-day users", E1, ~same)
 lines += table("E2 ablation (all users)", E2)

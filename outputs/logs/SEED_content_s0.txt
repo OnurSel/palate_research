@@ -1,0 +1,22 @@
+  device cuda, config {'kind': 'content', 'dim': 64, 'layers': 3, 'lr': 0.001, 'l2': 1e-05, 'batch': 2048, 'epochs': 300, 'eval_every': 5, 'patience': 10, 'seed': 0, 'dropout': 0.5}
+  ep   5 loss 0.4700 valNDCG@10 0.0129 valRecall@10 0.0267 (1.3 min)
+  ep  10 loss 0.4050 valNDCG@10 0.0129 valRecall@10 0.0269 (2.6 min)
+  ep  15 loss 0.3721 valNDCG@10 0.0131 valRecall@10 0.0270 (4.0 min)
+  ep  20 loss 0.3501 valNDCG@10 0.0133 valRecall@10 0.0277 (5.3 min)
+  ep  25 loss 0.3316 valNDCG@10 0.0137 valRecall@10 0.0277 (6.6 min)
+  ep  30 loss 0.3157 valNDCG@10 0.0140 valRecall@10 0.0282 (7.9 min)
+  ep  35 loss 0.2992 valNDCG@10 0.0139 valRecall@10 0.0279 (9.2 min)
+  ep  40 loss 0.2859 valNDCG@10 0.0140 valRecall@10 0.0282 (10.6 min)
+  ep  45 loss 0.2736 valNDCG@10 0.0141 valRecall@10 0.0284 (11.9 min)
+  ep  50 loss 0.2601 valNDCG@10 0.0144 valRecall@10 0.0287 (13.2 min)
+  ep  55 loss 0.2491 valNDCG@10 0.0143 valRecall@10 0.0285 (14.5 min)
+  ep  60 loss 0.2385 valNDCG@10 0.0143 valRecall@10 0.0284 (15.8 min)
+  ep  65 loss 0.2287 valNDCG@10 0.0142 valRecall@10 0.0279 (17.2 min)
+  ep  70 loss 0.2192 valNDCG@10 0.0140 valRecall@10 0.0274 (18.5 min)
+  ep  75 loss 0.2107 valNDCG@10 0.0140 valRecall@10 0.0281 (19.8 min)
+  ep  80 loss 0.2046 valNDCG@10 0.0140 valRecall@10 0.0278 (21.1 min)
+  ep  85 loss 0.1968 valNDCG@10 0.0137 valRecall@10 0.0270 (22.4 min)
+  ep  90 loss 0.1890 valNDCG@10 0.0136 valRecall@10 0.0269 (23.7 min)
+  ep  95 loss 0.1812 valNDCG@10 0.0135 valRecall@10 0.0267 (25.0 min)
+  time budget reached
+{"method": "SEED_content_s0", "phase": "val", "Recall@5": 0.0157, "NDCG@5": 0.0102, "NewCuisineHR@5": 0.0139, "Coverage@5": 1.5199, "Novelty@5": 5.4721, "Recall@10": 0.0287, "NDCG@10": 0.0144, "NewCuisineHR@10": 0.0303, "Coverage@10": 2.4403, "Novelty@10": 5.7189, "Recall@20": 0.046, "NDCG@20": 0.0188, "NewCuisineHR@20": 0.045, "Coverage@20": 3.4891, "Novelty@20": 6.0727, "NewCuisineHR_noUS@5": 0.0114, "NewCuisineHR_noUS@10": 0.0244, "NewCuisineHR_noUS@20": 0.0379, "Gini@5": 0.9965, "GlobalCoverage@5": 25.0, "Gini@10": 0.9938, "GlobalCoverage@10": 25.0, "Gini@20": 0.9894, "GlobalCoverage@20": 25.0, "seconds": 8.2}
