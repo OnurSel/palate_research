@@ -118,3 +118,34 @@ two conditions, not the re-ranking results.
 These are single-seed validation numbers. The five-seed runs decide how stable the gap is. The
 re-ranking selections stay provisional until B1 tuning ends, because B1 can change the reference
 Recall@10. The fallback variant's search (files with the tag `FB_`) is kept for transparency.
+
+## 7. Additions written on 13 December 2026, before running them
+
+Context: the five-seed validation comparison (`outputs/tables/final_val.md`) was already known
+when this section was written. The proposed method was level with the flat bonus B6, and the
+bridge term added little. Everything below is therefore a **post-hoc addition made after seeing
+validation results**. The test split was still locked. The proposed method itself is not changed.
+
+**7.1 Why does the bridge add little? (validation diagnostics, `scripts/diagnose_bridge.py`)**
+- D1 Signal: for users whose validation item is in an untried cuisine, the AUC of the true item
+  against other untried-cuisine items, for the bridge similarity (mean profile, SBERT and fused
+  vectors), the similarity to the closest liked dish, the scorer and popularity. Negatives: all
+  such items, and items with matched popularity.
+- D2 Added value: a conditional logit on the same choice sets; does the bridge help once the
+  scorer is known?
+- D3 Ceiling: how often the true item is in the scorer's top 50/100/200, which is the most a
+  re-ranker can reach.
+- D4 Subgroups: proposed − B6 and proposed − (β = 0) by history length and number of tried
+  cuisines. Descriptive, no tests.
+- D5 Power: the smallest difference the new-cuisine group can detect (80% power, α = 0.05).
+
+**7.2 One extra re-ranker: A1, user-adaptive flat bonus.** s = r̂ + λ′ · g_u · 1[cuisine untried],
+cap m = 2, on the same LightGCN scorer as B6. g_u = o_u / mean(o). Openness o_u is the share of
+labeled dishes in the later half of the user's training history (by date) whose cuisine is absent
+from the earlier half, shrunk to the mean over users with weight 5. With g_u = 1 this is exactly
+B6, so A1 − B6 isolates the effect of personalizing the bonus. The budget is the same as B6's
+(the same 21 configurations), with the same selection rule and five seeds. A1 is reported as an
+added method whatever the result. No further method will be added.
+
+**7.3 E2 content ablation (planned in section 4).** The chosen content configuration (c16) is
+trained with text only and with cuisine/course tags only, seeds 0–4, with no new tuning.
