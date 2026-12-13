@@ -102,3 +102,19 @@ the five seeds and the single test run are not shortened.
   and run again with the same configuration and seed. Since then the limit counts training
   time only (a gap of more than 3 minutes between epochs is not counted), and the training
   process keeps the computer awake. All 30 LightGCN runs were checked: none had such a jump.
+
+## 6. Fallback decision (13 December 2026)
+
+**The fallback is not taken; the proposed method keeps the content scorer.** Both conditions set
+in section 1 are met: all 30 content-scorer configurations finished by 13 December, and training
+was stable (no NaN; the training loss fell steadily in all 30 runs). The decision uses only these
+two conditions, not the re-ranking results.
+
+| Scorer (best of 30, seed 0, validation) | Config | NDCG@10 | Recall@10 |
+|---|---|---|---|
+| B2 LightGCN | c28 | 0.0139 | 0.0276 |
+| Proposed: LightGCN + content | c16 | 0.0146 | 0.0290 |
+
+These are single-seed validation numbers. The five-seed runs decide how stable the gap is. The
+re-ranking selections stay provisional until B1 tuning ends, because B1 can change the reference
+Recall@10. The fallback variant's search (files with the tag `FB_`) is kept for transparency.

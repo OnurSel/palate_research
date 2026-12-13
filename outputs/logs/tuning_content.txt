@@ -33,3 +33,10 @@ C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c2
 C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c22 --kind content --max-minutes 25.0 --seed 0 --dim 128 --lr 0.0001 --l2 0.0001 --layers 1 --dropout 0.7
 C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c23 --kind content --max-minutes 25.0 --seed 0 --dim 128 --lr 0.0001 --l2 0.0001 --layers 3 --dropout 0.3
 C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c24 --kind content --max-minutes 25.0 --seed 0 --dim 128 --lr 0.0005 --l2 1e-06 --layers 3 --dropout 0.7
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c24 --kind content --max-minutes 25.0 --seed 0 --dim 128 --lr 0.0005 --l2 1e-06 --layers 3 --dropout 0.7
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c25 --kind content --max-minutes 25.0 --seed 0 --dim 128 --lr 0.0005 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c26 --kind content --max-minutes 25.0 --seed 0 --dim 128 --lr 0.001 --l2 1e-06 --layers 1 --dropout 0.7
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c27 --kind content --max-minutes 25.0 --seed 0 --dim 128 --lr 0.001 --l2 1e-06 --layers 3 --dropout 0.3
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c28 --kind content --max-minutes 25.0 --seed 0 --dim 128 --lr 0.001 --l2 1e-05 --layers 1 --dropout 0.7
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py TUNE_content_c29 --kind content --max-minutes 25.0 --seed 0 --dim 128 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.7
+best: {'id': 'content_c16', 'dim': 64, 'lr': 0.001, 'l2': 1e-05, 'layers': 3, 'dropout': 0.5, 'best_epoch': 50, 'val_ndcg10': 0.014629416750065597, 'minutes': 25.035804653167723}

@@ -1,0 +1,91 @@
+{'method': 'SS', 'lam': 0.02, 'beta': 0.0, 'form': 'none', 'pool': 50, 'config': 'SS_lam0.02_beta0.0_none_p50_m2', 'relaxed_lists': 95, 'Recall@10': 0.0277, 'NDCG@10': 0.0141, 'NewCuisineHR@10': 0.0291, 'NewCuisineHR_noUS@10': 0.0276, 'Coverage@10': 2.7302, 'ILD@10': 0.4915, 'Novelty@10': 5.7511, 'Gini@10': 0.9936}
+{'method': 'SS', 'lam': 0.05, 'beta': 0.0, 'form': 'none', 'pool': 50, 'config': 'SS_lam0.05_beta0.0_none_p50_m2', 'relaxed_lists': 95, 'Recall@10': 0.0276, 'NDCG@10': 0.0141, 'NewCuisineHR@10': 0.0315, 'NewCuisineHR_noUS@10': 0.0308, 'Coverage@10': 2.8344, 'ILD@10': 0.4906, 'Novelty@10': 5.7498, 'Gini@10': 0.9936}
+{'method': 'SS', 'lam': 0.2, 'beta': 0.0, 'form': 'none', 'pool': 100, 'config': 'SS_lam0.2_beta0.0_none_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0265, 'NDCG@10': 0.0138, 'NewCuisineHR@10': 0.036, 'NewCuisineHR_noUS@10': 0.0368, 'Coverage@10': 3.5087, 'ILD@10': 0.4838, 'Novelty@10': 5.7719, 'Gini@10': 0.9937}
+{'method': 'SS', 'lam': 0.02, 'beta': 0.25, 'form': 'affine', 'pool': 50, 'config': 'SS_lam0.02_beta0.25_affine_p50_m2', 'relaxed_lists': 95, 'Recall@10': 0.0263, 'NDCG@10': 0.0137, 'NewCuisineHR@10': 0.0336, 'NewCuisineHR_noUS@10': 0.0341, 'Coverage@10': 3.2905, 'ILD@10': 0.4861, 'Novelty@10': 5.7769, 'Gini@10': 0.9935}
+{'method': 'SS', 'lam': 0.08, 'beta': 0.1, 'form': 'affine', 'pool': 100, 'config': 'SS_lam0.08_beta0.1_affine_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0266, 'NDCG@10': 0.0137, 'NewCuisineHR@10': 0.0336, 'NewCuisineHR_noUS@10': 0.0341, 'Coverage@10': 3.246, 'ILD@10': 0.4867, 'Novelty@10': 5.7647, 'Gini@10': 0.9936}
+{'method': 'SS', 'lam': 0.08, 'beta': 0.5, 'form': 'affine', 'pool': 200, 'config': 'SS_lam0.08_beta0.5_affine_p200_m2', 'relaxed_lists': 0, 'Recall@10': 0.0228, 'NDCG@10': 0.0118, 'NewCuisineHR@10': 0.05, 'NewCuisineHR_noUS@10': 0.0552, 'Coverage@10': 4.792, 'ILD@10': 0.4733, 'Novelty@10': 6.0462, 'Gini@10': 0.993}
+{'method': 'SS', 'lam': 0.15, 'beta': 0.05, 'form': 'affine', 'pool': 200, 'config': 'SS_lam0.15_beta0.05_affine_p200_m2', 'relaxed_lists': 0, 'Recall@10': 0.0262, 'NDCG@10': 0.0136, 'NewCuisineHR@10': 0.036, 'NewCuisineHR_noUS@10': 0.0368, 'Coverage@10': 3.5197, 'ILD@10': 0.4839, 'Novelty@10': 5.7775, 'Gini@10': 0.9937}
+{'method': 'SS', 'lam': 0.15, 'beta': 0.5, 'form': 'affine', 'pool': 100, 'config': 'SS_lam0.15_beta0.5_affine_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0226, 'NDCG@10': 0.0117, 'NewCuisineHR@10': 0.0495, 'NewCuisineHR_noUS@10': 0.0552, 'Coverage@10': 4.8023, 'ILD@10': 0.4727, 'Novelty@10': 6.0179, 'Gini@10': 0.9932}
+{'method': 'SS', 'lam': 0.2, 'beta': 0.1, 'form': 'affine', 'pool': 100, 'config': 'SS_lam0.2_beta0.1_affine_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0256, 'NDCG@10': 0.0133, 'NewCuisineHR@10': 0.0397, 'NewCuisineHR_noUS@10': 0.0422, 'Coverage@10': 3.8106, 'ILD@10': 0.4809, 'Novelty@10': 5.8067, 'Gini@10': 0.9936}
+{'method': 'SS', 'lam': 0.2, 'beta': 0.25, 'form': 'affine', 'pool': 100, 'config': 'SS_lam0.2_beta0.25_affine_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0246, 'NDCG@10': 0.0128, 'NewCuisineHR@10': 0.0455, 'NewCuisineHR_noUS@10': 0.0498, 'Coverage@10': 4.3055, 'ILD@10': 0.4766, 'Novelty@10': 5.8893, 'Gini@10': 0.9935}
+{'method': 'SS', 'lam': 0.3, 'beta': 0.1, 'form': 'affine', 'pool': 100, 'config': 'SS_lam0.3_beta0.1_affine_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0246, 'NDCG@10': 0.0129, 'NewCuisineHR@10': 0.0446, 'NewCuisineHR_noUS@10': 0.0487, 'Coverage@10': 4.3216, 'ILD@10': 0.4762, 'Novelty@10': 5.8716, 'Gini@10': 0.9937}
+{'method': 'SS', 'lam': 0.3, 'beta': 0.25, 'form': 'affine', 'pool': 100, 'config': 'SS_lam0.3_beta0.25_affine_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0233, 'NDCG@10': 0.012, 'NewCuisineHR@10': 0.0495, 'NewCuisineHR_noUS@10': 0.0552, 'Coverage@10': 4.7749, 'ILD@10': 0.4727, 'Novelty@10': 5.9683, 'Gini@10': 0.9935}
+{'method': 'SS', 'lam': 0.02, 'beta': 0.5, 'form': 'minmax', 'pool': 50, 'config': 'SS_lam0.02_beta0.5_minmax_p50_m2', 'relaxed_lists': 95, 'Recall@10': 0.0256, 'NDCG@10': 0.0131, 'NewCuisineHR@10': 0.0381, 'NewCuisineHR_noUS@10': 0.0406, 'Coverage@10': 3.6188, 'ILD@10': 0.4807, 'Novelty@10': 5.8956, 'Gini@10': 0.9926}
+{'method': 'SS', 'lam': 0.05, 'beta': 0.5, 'form': 'minmax', 'pool': 100, 'config': 'SS_lam0.05_beta0.5_minmax_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0244, 'NDCG@10': 0.0124, 'NewCuisineHR@10': 0.041, 'NewCuisineHR_noUS@10': 0.0449, 'Coverage@10': 4.1436, 'ILD@10': 0.4762, 'Novelty@10': 6.0121, 'Gini@10': 0.9921}
+{'method': 'SS', 'lam': 0.1, 'beta': 0.25, 'form': 'minmax', 'pool': 50, 'config': 'SS_lam0.1_beta0.25_minmax_p50_m2', 'relaxed_lists': 95, 'Recall@10': 0.0261, 'NDCG@10': 0.0135, 'NewCuisineHR@10': 0.0369, 'NewCuisineHR_noUS@10': 0.0379, 'Coverage@10': 3.4913, 'ILD@10': 0.4829, 'Novelty@10': 5.8256, 'Gini@10': 0.9931}
+{'method': 'SS', 'lam': 0.15, 'beta': 0.05, 'form': 'minmax', 'pool': 50, 'config': 'SS_lam0.15_beta0.05_minmax_p50_m2', 'relaxed_lists': 95, 'Recall@10': 0.0267, 'NDCG@10': 0.0137, 'NewCuisineHR@10': 0.034, 'NewCuisineHR_noUS@10': 0.0346, 'Coverage@10': 3.2905, 'ILD@10': 0.4858, 'Novelty@10': 5.7678, 'Gini@10': 0.9936}
+{'method': 'SS', 'lam': 0.15, 'beta': 0.05, 'form': 'minmax', 'pool': 200, 'config': 'SS_lam0.15_beta0.05_minmax_p200_m2', 'relaxed_lists': 0, 'Recall@10': 0.0264, 'NDCG@10': 0.0136, 'NewCuisineHR@10': 0.0364, 'NewCuisineHR_noUS@10': 0.0379, 'Coverage@10': 3.4894, 'ILD@10': 0.484, 'Novelty@10': 5.7807, 'Gini@10': 0.9936}
+{'method': 'SS', 'lam': 0.15, 'beta': 0.25, 'form': 'minmax', 'pool': 50, 'config': 'SS_lam0.15_beta0.25_minmax_p50_m2', 'relaxed_lists': 95, 'Recall@10': 0.0257, 'NDCG@10': 0.0133, 'NewCuisineHR@10': 0.0393, 'NewCuisineHR_noUS@10': 0.0411, 'Coverage@10': 3.6867, 'ILD@10': 0.4811, 'Novelty@10': 5.842, 'Gini@10': 0.9931}
+{'method': 'SS', 'lam': 0.15, 'beta': 0.25, 'form': 'minmax', 'pool': 100, 'config': 'SS_lam0.15_beta0.25_minmax_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0254, 'NDCG@10': 0.0131, 'NewCuisineHR@10': 0.0414, 'NewCuisineHR_noUS@10': 0.0433, 'Coverage@10': 3.9555, 'ILD@10': 0.4791, 'Novelty@10': 5.8882, 'Gini@10': 0.993}
+{'method': 'SS', 'lam': 0.2, 'beta': 0.05, 'form': 'minmax', 'pool': 50, 'config': 'SS_lam0.2_beta0.05_minmax_p50_m2', 'relaxed_lists': 95, 'Recall@10': 0.0265, 'NDCG@10': 0.0137, 'NewCuisineHR@10': 0.0364, 'NewCuisineHR_noUS@10': 0.0379, 'Coverage@10': 3.4833, 'ILD@10': 0.4838, 'Novelty@10': 5.78, 'Gini@10': 0.9936}
+{'method': 'SS', 'lam': 0.2, 'beta': 0.5, 'form': 'minmax', 'pool': 100, 'config': 'SS_lam0.2_beta0.5_minmax_p100_m2', 'relaxed_lists': 12, 'Recall@10': 0.0226, 'NDCG@10': 0.0114, 'NewCuisineHR@10': 0.045, 'NewCuisineHR_noUS@10': 0.0503, 'Coverage@10': 4.7415, 'ILD@10': 0.4709, 'Novelty@10': 6.1082, 'Gini@10': 0.9922}
+{
+  "SS": {
+    "method": "SS",
+    "lam": 0.2,
+    "beta": 0.05,
+    "form": "minmax",
+    "pool": 50,
+    "config": "SS_lam0.2_beta0.05_minmax_p50_m2",
+    "relaxed_lists": 95,
+    "Recall@10": 0.026491304618836874,
+    "NDCG@10": 0.013683348069579496,
+    "NewCuisineHR@10": 0.03644553644553645,
+    "NewCuisineHR_noUS@10": 0.03787878787878788,
+    "Coverage@10": 3.4832637287290407,
+    "ILD@10": 0.4838113486766815,
+    "Novelty@10": 5.779962539672852,
+    "Gini@10": 0.9935775045715468
+  },
+  "SS_affine": {
+    "method": "SS",
+    "lam": 0.15,
+    "beta": 0.05,
+    "form": "affine",
+    "pool": 200,
+    "config": "SS_lam0.15_beta0.05_affine_p200_m2",
+    "relaxed_lists": 0,
+    "Recall@10": 0.02624197469301253,
+    "NDCG@10": 0.013606659206159196,
+    "NewCuisineHR@10": 0.036036036036036036,
+    "NewCuisineHR_noUS@10": 0.0367965367965368,
+    "Coverage@10": 3.5196658978993955,
+    "ILD@10": 0.48394304513931274,
+    "Novelty@10": 5.777463436126709,
+    "Gini@10": 0.9936656645795191
+  },
+  "SS_minmax": {
+    "method": "SS",
+    "lam": 0.2,
+    "beta": 0.05,
+    "form": "minmax",
+    "pool": 50,
+    "config": "SS_lam0.2_beta0.05_minmax_p50_m2",
+    "relaxed_lists": 95,
+    "Recall@10": 0.026491304618836874,
+    "NDCG@10": 0.013683348069579496,
+    "NewCuisineHR@10": 0.03644553644553645,
+    "NewCuisineHR_noUS@10": 0.03787878787878788,
+    "Coverage@10": 3.4832637287290407,
+    "ILD@10": 0.4838113486766815,
+    "Novelty@10": 5.779962539672852,
+    "Gini@10": 0.9935775045715468
+  },
+  "SS_none": {
+    "method": "SS",
+    "lam": 0.2,
+    "beta": 0.0,
+    "form": "none",
+    "pool": 100,
+    "config": "SS_lam0.2_beta0.0_none_p100_m2",
+    "relaxed_lists": 12,
+    "Recall@10": 0.026491304618836874,
+    "NDCG@10": 0.013758331437458166,
+    "NewCuisineHR@10": 0.036036036036036036,
+    "NewCuisineHR_noUS@10": 0.0367965367965368,
+    "Coverage@10": 3.508695381163124,
+    "ILD@10": 0.4838429093360901,
+    "Novelty@10": 5.771864414215088,
+    "Gini@10": 0.993674087887824
+  }
+}
