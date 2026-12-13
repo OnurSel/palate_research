@@ -1,0 +1,15 @@
+  device cuda, config {'kind': 'bpr', 'dim': 32, 'layers': 2, 'lr': 0.001, 'l2': 1e-05, 'batch': 2048, 'epochs': 300, 'eval_every': 5, 'patience': 10, 'seed': 0}
+  ep   5 loss 0.6532 valNDCG@10 0.0020 valRecall@10 0.0043 (0.1 min)
+  ep  10 loss 0.4408 valNDCG@10 0.0088 valRecall@10 0.0181 (0.2 min)
+  ep  15 loss 0.3113 valNDCG@10 0.0097 valRecall@10 0.0201 (0.2 min)
+  ep  20 loss 0.2397 valNDCG@10 0.0094 valRecall@10 0.0194 (0.3 min)
+  ep  25 loss 0.1937 valNDCG@10 0.0092 valRecall@10 0.0189 (0.3 min)
+  ep  30 loss 0.1610 valNDCG@10 0.0092 valRecall@10 0.0189 (0.4 min)
+  ep  35 loss 0.1377 valNDCG@10 0.0087 valRecall@10 0.0181 (0.5 min)
+  ep  40 loss 0.1210 valNDCG@10 0.0085 valRecall@10 0.0173 (0.5 min)
+  ep  45 loss 0.1073 valNDCG@10 0.0081 valRecall@10 0.0166 (0.6 min)
+  ep  50 loss 0.0982 valNDCG@10 0.0080 valRecall@10 0.0162 (0.7 min)
+  ep  55 loss 0.0899 valNDCG@10 0.0077 valRecall@10 0.0156 (0.7 min)
+  ep  60 loss 0.0835 valNDCG@10 0.0076 valRecall@10 0.0156 (0.8 min)
+  ep  65 loss 0.0787 valNDCG@10 0.0076 valRecall@10 0.0156 (0.8 min)
+{"method": "TUNE_bpr_c07", "phase": "val", "Recall@5": 0.0112, "NDCG@5": 0.0068, "NewCuisineHR@5": 0.0115, "Coverage@5": 1.6674, "Novelty@5": 5.3877, "Recall@10": 0.0201, "NDCG@10": 0.0097, "NewCuisineHR@10": 0.0246, "Coverage@10": 2.662, "Novelty@10": 5.569, "Recall@20": 0.0343, "NDCG@20": 0.0132, "NewCuisineHR@20": 0.0369, "Coverage@20": 3.9836, "Novelty@20": 5.837, "NewCuisineHR_noUS@5": 0.0097, "NewCuisineHR_noUS@10": 0.02, "NewCuisineHR_noUS@20": 0.0308, "Gini@5": 0.9933, "GlobalCoverage@5": 25.0, "Gini@10": 0.9896, "GlobalCoverage@10": 25.0, "Gini@20": 0.984, "GlobalCoverage@20": 25.0, "seconds": 8.1}
