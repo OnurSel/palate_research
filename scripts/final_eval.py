@@ -60,6 +60,8 @@ METHODS = {
 for form in ("affine", "minmax"):
     if f"SS_{form}" in rr and rr[f"SS_{form}"]["form"] != rr["SS"]["form"]:
         METHODS[f"E2 other bridge form ({form})"] = (prop_kind, rr[f"SS_{form}"])
+if "added" in F:      # A1, added 13 Dec 2026 (protocol section 7.2); its own table and Holm family
+    METHODS["A1 adaptive bonus"] = ("lightgcn", F["added"]["A1"])
 
 
 def model_path(kind, seed):
@@ -98,24 +100,24 @@ E1 = ["B5 Most-popular", "B5 Palate heuristic", "B1 BPR-MF", "B2 LightGCN", "B2 
 E2 = [m for m in METHODS if m.startswith("E2")]
 
 
-def table(title, others, mask=None):
+def table(title, others, mask=None, ref="Proposed"):
     sel = (lambda x: x) if mask is None else (lambda x: np.where(mask, x, np.nan))
     out = [f"#### {title}", "", "| Method | " + " | ".join(METRICS) + " | Gini@10 |",
            "|---|" + "---|" * (len(METRICS) + 1)]
-    for m in ["Proposed", *others]:
+    for m in [ref, *others]:
         cells = []
         for k in METRICS:
             mean, lo, hi = S.bootstrap_ci(sel(final[m][k]))
             cells.append(f"{mean:.4f} [{lo:.4f}, {hi:.4f}]")
         out.append(f"| {m} | " + " | ".join(cells) + f" | {float(final[m]['Gini@10']):.4f} |")
-    out += ["", "Proposed minus method: mean [95% CI], Holm-adjusted Wilcoxon p.", "",
+    out += ["", f"{ref} minus method: mean [95% CI], Holm-adjusted Wilcoxon p.", "",
             "| Method | " + " | ".join(METRICS) + " |", "|---|" + "---|" * len(METRICS)]
-    adj = {k: S.holm({m: S.wilcoxon_p(sel(final["Proposed"][k]), sel(final[m][k]))
+    adj = {k: S.holm({m: S.wilcoxon_p(sel(final[ref][k]), sel(final[m][k]))
                       for m in others}) for k in METRICS}
     for m in others:
         cells = []
         for k in METRICS:
-            d, lo, hi = S.paired_diff_ci(sel(final["Proposed"][k]), sel(final[m][k]))
+            d, lo, hi = S.paired_diff_ci(sel(final[ref][k]), sel(final[m][k]))
             cells.append(f"{d:+.4f} [{lo:+.4f}, {hi:+.4f}] p={adj[k][m]:.3g}")
         out.append(f"| {m} | " + " | ".join(cells) + " |")
     return out + [""]
@@ -128,6 +130,8 @@ lines = [f"Phase: {phase}. Seeds: {len(SEEDS)} (per-user metrics averaged over s
 lines += table("E1 main comparison (all users)", E1)
 lines += table(f"E1 without the {int(same.sum())} same-day users", E1, ~same)
 lines += table("E2 ablation (all users)", E2)
+if "A1 adaptive bonus" in METHODS:
+    lines += table("Added method A1 (all users)", ["B6 flat bonus", "Proposed"], ref="A1 adaptive bonus")
 out = ROOT / "outputs" / "tables" / f"final_{phase}.md"
 out.write_text("\n".join(lines), encoding="utf-8")
 print("\n".join(lines))

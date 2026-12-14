@@ -149,3 +149,12 @@ added method whatever the result. No further method will be added.
 
 **7.3 E2 content ablation (planned in section 4).** The chosen content configuration (c16) is
 trained with text only and with cuisine/course tags only, seeds 0–4, with no new tuning.
+
+## 8. Freeze (14 December 2026)
+
+All configurations are frozen in `outputs/tuning/FROZEN.json`, three days before the planned date:
+nothing that was still running could change them. They are the selections of section 2, plus A1
+(section 7.2), which is reported in its own table. The content ablation (7.3) is validation only.
+Test run: the seed models trained on the training split are used as they are (no retraining).
+"History = training + validation" applies to the excluded items, the cuisine counts n and the
+user profile of the bridge term.
