@@ -32,7 +32,9 @@ Tests: `python -m pytest -q tests` (31 tests)
 All numbers in `outputs/` are on the **validation split only**; the test split has not been opened.
 Tuning, re-ranking searches and five seeds are finished. The proposed method finds more new-cuisine
 dishes than LightGCN with the same cap and than MMR, and is level with a flat bonus (B6). The
-content ablation is still training. Protocol, dates and all deviations: `docs/ROUND2_PROTOCOL.md`.
+content ablation is finished: text only matches text + tags, tags only lose a little NDCG, and no
+input changes the new-cuisine hit rate after re-ranking (`outputs/tables/added_val.md`). Configurations
+were frozen on 14 Dec (`outputs/tuning/FROZEN.json`); the test split is still locked. Protocol, dates and all deviations: `docs/ROUND2_PROTOCOL.md`.
 
 The Palate application itself (Flutter + Supabase) is in a separate, private repository;
 access is available on request. The catalog export reads only data that guests can see.

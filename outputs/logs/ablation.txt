@@ -1,0 +1,13 @@
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_textonly_s0 --kind content --max-minutes 25.0 --seed 0 --no-meta --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_metaonly_s0 --kind content --max-minutes 25.0 --seed 0 --no-text --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_textonly_s1 --kind content --max-minutes 25.0 --seed 1 --no-meta --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_textonly_s1 --kind content --max-minutes 25.0 --seed 1 --no-meta --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_metaonly_s1 --kind content --max-minutes 25.0 --seed 1 --no-text --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_textonly_s2 --kind content --max-minutes 25.0 --seed 2 --no-meta --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_metaonly_s2 --kind content --max-minutes 25.0 --seed 2 --no-text --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_textonly_s3 --kind content --max-minutes 25.0 --seed 3 --no-meta --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_metaonly_s3 --kind content --max-minutes 25.0 --seed 3 --no-text --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_metaonly_s3 --kind content --max-minutes 25.0 --seed 3 --no-text --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_textonly_s4 --kind content --max-minutes 25.0 --seed 4 --no-meta --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+C:\Users\fener\Desktop\capstone_research\scripts\train_scorer.py SEED_metaonly_s4 --kind content --max-minutes 25.0 --seed 4 --no-text --dim 64 --lr 0.001 --l2 1e-05 --layers 3 --dropout 0.5
+ablation done
