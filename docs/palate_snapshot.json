@@ -1,0 +1,10 @@
+{
+  "catalog.parquet": "aa15d0b45c1d9ea0df286e91e9f97bec0604a322e06799c747d366cdff3b6884",
+  "catalog_meta.json": "7fbd85090ea3083031a7ff72bef32b76507e075df703e88befa9e989a15e7b8c",
+  "vec_text.npy": "becdb0041c095b120bab7e6db27f83c61f4ca5c09f56c3cd0b2ef4298d05e7e9",
+  "vec_image.npy": "993a0a4202b2e869f9588252477e796fa75df3d8345e6eccd91c6db4a4cd740c",
+  "images": {
+    "files": 2203,
+    "sha256": "8644c7a8610d038389bd8e7e4c95c0086e1cd797177986865cad7e3ce9151f30"
+  }
+}

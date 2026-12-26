@@ -158,3 +158,12 @@ nothing that was still running could change them. They are the selections of sec
 Test run: the seed models trained on the training split are used as they are (no retraining).
 "History = training + validation" applies to the excluded items, the cuisine counts n and the
 user profile of the bridge term.
+
+## 9. E5 catalog snapshot (note of 26 December 2026)
+
+E5 was run on the catalog exported on 2 December 2026 (2,203 dishes, 186 cuisines). That export is
+the frozen E5 catalog. The live app catalog will keep growing (new dishes and recipes are being
+added), and none of those additions enter E5. If E5 has to be rerun, it uses this snapshot;
+`scripts/check_palate_snapshot.py` verifies it against `docs/palate_snapshot.json`, and
+`export_palate_catalog.py` no longer replaces an existing export unless told to. This decision was
+made after the E5 results were known; it changes no reported number.

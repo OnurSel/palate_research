@@ -5,7 +5,10 @@ is readable by guests, so no private data is involved. Seed SQL files are NOT us
 because later correction migrations (duzeltme_*) changed the catalog.
 Output: data/palate/catalog.parquet and data/palate/catalog_meta.json
 
-Usage: python scripts/export_palate_catalog.py [PATH_TO_PALATE_REPO]
+The export of 2 Dec 2026 is the frozen E5 catalog (docs/ROUND2_PROTOCOL.md section 9), so an
+existing export is never replaced unless --overwrite is given.
+
+Usage: python scripts/export_palate_catalog.py [PATH_TO_PALATE_REPO] [--overwrite]
 """
 import json
 import re
@@ -17,7 +20,11 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "palate"
+args = [a for a in sys.argv[1:] if a != "--overwrite"]
+APP = Path(args[0]) if args else ROOT.parent / "palate"
+if (ROOT / "data" / "palate" / "catalog.parquet").exists() and "--overwrite" not in sys.argv:
+    sys.exit("data/palate/catalog.parquet exists and is the frozen E5 catalog; "
+             "not replaced (use --overwrite only for a new study).")
 env = (APP / "lib" / "core" / "env.dart").read_text(encoding="utf-8")
 URL = re.search(r"supabaseUrl = '([^']+)'", env).group(1)
 KEY = re.search(r"supabaseKey = '([^']+)'", env).group(1)
